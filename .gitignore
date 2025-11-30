@@ -1,0 +1,15 @@
+# --- Heavy Data (Ignored) ---
+data/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.zip
+*.mat
+*.dat
+*.npy
+
+# --- IDE Settings (Ignored) ---
+.vscode/
+.idea/
+.DS_Store

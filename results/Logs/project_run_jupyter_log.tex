@@ -1,0 +1,2018 @@
+\documentclass[11pt]{article}
+
+    \usepackage[breakable]{tcolorbox}
+    \usepackage{parskip} % Stop auto-indenting (to mimic markdown behaviour)
+    
+
+    % Basic figure setup, for now with no caption control since it's done
+    % automatically by Pandoc (which extracts ![](path) syntax from Markdown).
+    \usepackage{graphicx}
+    % Maintain compatibility with old templates. Remove in nbconvert 6.0
+    \let\Oldincludegraphics\includegraphics
+    % Ensure that by default, figures have no caption (until we provide a
+    % proper Figure object with a Caption API and a way to capture that
+    % in the conversion process - todo).
+    \usepackage{caption}
+    \DeclareCaptionFormat{nocaption}{}
+    \captionsetup{format=nocaption,aboveskip=0pt,belowskip=0pt}
+
+    \usepackage{float}
+    \floatplacement{figure}{H} % forces figures to be placed at the correct location
+    \usepackage{xcolor} % Allow colors to be defined
+    \usepackage{enumerate} % Needed for markdown enumerations to work
+    \usepackage{geometry} % Used to adjust the document margins
+    \usepackage{amsmath} % Equations
+    \usepackage{amssymb} % Equations
+    \usepackage{textcomp} % defines textquotesingle
+    % Hack from http://tex.stackexchange.com/a/47451/13684:
+    \AtBeginDocument{%
+        \def\PYZsq{\textquotesingle}% Upright quotes in Pygmentized code
+    }
+    \usepackage{upquote} % Upright quotes for verbatim code
+    \usepackage{eurosym} % defines \euro
+
+    \usepackage{iftex}
+    \ifPDFTeX
+        \usepackage[T1]{fontenc}
+        \IfFileExists{alphabeta.sty}{
+              \usepackage{alphabeta}
+          }{
+              \usepackage[mathletters]{ucs}
+              \usepackage[utf8x]{inputenc}
+          }
+    \else
+        \usepackage{fontspec}
+        \usepackage{unicode-math}
+    \fi
+
+    \usepackage{fancyvrb} % verbatim replacement that allows latex
+    \usepackage{grffile} % extends the file name processing of package graphics
+                         % to support a larger range
+    \makeatletter % fix for old versions of grffile with XeLaTeX
+    \@ifpackagelater{grffile}{2019/11/01}
+    {
+      % Do nothing on new versions
+    }
+    {
+      \def\Gread@@xetex#1{%
+        \IfFileExists{"\Gin@base".bb}%
+        {\Gread@eps{\Gin@base.bb}}%
+        {\Gread@@xetex@aux#1}%
+      }
+    }
+    \makeatother
+    \usepackage[Export]{adjustbox} % Used to constrain images to a maximum size
+    \adjustboxset{max size={0.9\linewidth}{0.9\paperheight}}
+
+    % The hyperref package gives us a pdf with properly built
+    % internal navigation ('pdf bookmarks' for the table of contents,
+    % internal cross-reference links, web links for URLs, etc.)
+    \usepackage{hyperref}
+    % The default LaTeX title has an obnoxious amount of whitespace. By default,
+    % titling removes some of it. It also provides customization options.
+    \usepackage{titling}
+    \usepackage{longtable} % longtable support required by pandoc >1.10
+    \usepackage{booktabs}  % table support for pandoc > 1.12.2
+    \usepackage{array}     % table support for pandoc >= 2.11.3
+    \usepackage{calc}      % table minipage width calculation for pandoc >= 2.11.1
+    \usepackage[inline]{enumitem} % IRkernel/repr support (it uses the enumerate* environment)
+    \usepackage[normalem]{ulem} % ulem is needed to support strikethroughs (\sout)
+                                % normalem makes italics be italics, not underlines
+    \usepackage{soul}      % strikethrough (\st) support for pandoc >= 3.0.0
+    \usepackage{mathrsfs}
+    
+
+    
+    % Colors for the hyperref package
+    \definecolor{urlcolor}{rgb}{0,.145,.698}
+    \definecolor{linkcolor}{rgb}{.71,0.21,0.01}
+    \definecolor{citecolor}{rgb}{.12,.54,.11}
+
+    % ANSI colors
+    \definecolor{ansi-black}{HTML}{3E424D}
+    \definecolor{ansi-black-intense}{HTML}{282C36}
+    \definecolor{ansi-red}{HTML}{E75C58}
+    \definecolor{ansi-red-intense}{HTML}{B22B31}
+    \definecolor{ansi-green}{HTML}{00A250}
+    \definecolor{ansi-green-intense}{HTML}{007427}
+    \definecolor{ansi-yellow}{HTML}{DDB62B}
+    \definecolor{ansi-yellow-intense}{HTML}{B27D12}
+    \definecolor{ansi-blue}{HTML}{208FFB}
+    \definecolor{ansi-blue-intense}{HTML}{0065CA}
+    \definecolor{ansi-magenta}{HTML}{D160C4}
+    \definecolor{ansi-magenta-intense}{HTML}{A03196}
+    \definecolor{ansi-cyan}{HTML}{60C6C8}
+    \definecolor{ansi-cyan-intense}{HTML}{258F8F}
+    \definecolor{ansi-white}{HTML}{C5C1B4}
+    \definecolor{ansi-white-intense}{HTML}{A1A6B2}
+    \definecolor{ansi-default-inverse-fg}{HTML}{FFFFFF}
+    \definecolor{ansi-default-inverse-bg}{HTML}{000000}
+
+    % common color for the border for error outputs.
+    \definecolor{outerrorbackground}{HTML}{FFDFDF}
+
+    % commands and environments needed by pandoc snippets
+    % extracted from the output of `pandoc -s`
+    \providecommand{\tightlist}{%
+      \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+    % Add ',fontsize=\small' for more characters per line
+    \newenvironment{Shaded}{}{}
+    \newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{{#1}}}
+    \newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{{#1}}}}
+    \newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{{#1}}}
+    \newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{{#1}}}
+    \newcommand{\RegionMarkerTok}[1]{{#1}}
+    \newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\NormalTok}[1]{{#1}}
+
+    % Additional commands for more recent versions of Pandoc
+    \newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{{#1}}}
+    \newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{{#1}}}
+    \newcommand{\ImportTok}[1]{{#1}}
+    \newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{{#1}}}}
+    \newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{{#1}}}
+    \newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{{#1}}}
+    \newcommand{\BuiltInTok}[1]{{#1}}
+    \newcommand{\ExtensionTok}[1]{{#1}}
+    \newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{{#1}}}
+    \newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{{#1}}}
+    \newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+
+
+    % Define a nice break command that doesn't care if a line doesn't already
+    % exist.
+    \def\br{\hspace*{\fill} \\* }
+    % Math Jax compatibility definitions
+    \def\gt{>}
+    \def\lt{<}
+    \let\Oldtex\TeX
+    \let\Oldlatex\LaTeX
+    \renewcommand{\TeX}{\textrm{\Oldtex}}
+    \renewcommand{\LaTeX}{\textrm{\Oldlatex}}
+    % Document parameters
+    % Document title
+    \title{NINAPRO\_Benchmark}
+    
+    
+    
+    
+    
+    
+    
+% Pygments definitions
+\makeatletter
+\def\PY@reset{\let\PY@it=\relax \let\PY@bf=\relax%
+    \let\PY@ul=\relax \let\PY@tc=\relax%
+    \let\PY@bc=\relax \let\PY@ff=\relax}
+\def\PY@tok#1{\csname PY@tok@#1\endcsname}
+\def\PY@toks#1+{\ifx\relax#1\empty\else%
+    \PY@tok{#1}\expandafter\PY@toks\fi}
+\def\PY@do#1{\PY@bc{\PY@tc{\PY@ul{%
+    \PY@it{\PY@bf{\PY@ff{#1}}}}}}}
+\def\PY#1#2{\PY@reset\PY@toks#1+\relax+\PY@do{#2}}
+
+\@namedef{PY@tok@w}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.73,0.73}{##1}}}
+\@namedef{PY@tok@c}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cp}{\def\PY@tc##1{\textcolor[rgb]{0.61,0.40,0.00}{##1}}}
+\@namedef{PY@tok@k}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kt}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.00,0.25}{##1}}}
+\@namedef{PY@tok@o}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ow}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@nb}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nf}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@ne}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.80,0.25,0.22}{##1}}}
+\@namedef{PY@tok@nv}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@no}{\def\PY@tc##1{\textcolor[rgb]{0.53,0.00,0.00}{##1}}}
+\@namedef{PY@tok@nl}{\def\PY@tc##1{\textcolor[rgb]{0.46,0.46,0.00}{##1}}}
+\@namedef{PY@tok@ni}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@na}{\def\PY@tc##1{\textcolor[rgb]{0.41,0.47,0.13}{##1}}}
+\@namedef{PY@tok@nt}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nd}{\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@s}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sd}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@si}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@se}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.36,0.12}{##1}}}
+\@namedef{PY@tok@sr}{\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@ss}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sx}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@m}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@gh}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gu}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.50,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gd}{\def\PY@tc##1{\textcolor[rgb]{0.63,0.00,0.00}{##1}}}
+\@namedef{PY@tok@gi}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.52,0.00}{##1}}}
+\@namedef{PY@tok@gr}{\def\PY@tc##1{\textcolor[rgb]{0.89,0.00,0.00}{##1}}}
+\@namedef{PY@tok@ge}{\let\PY@it=\textit}
+\@namedef{PY@tok@gs}{\let\PY@bf=\textbf}
+\@namedef{PY@tok@ges}{\let\PY@bf=\textbf\let\PY@it=\textit}
+\@namedef{PY@tok@gp}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@go}{\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@gt}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.27,0.87}{##1}}}
+\@namedef{PY@tok@err}{\def\PY@bc##1{{\setlength{\fboxsep}{\string -\fboxrule}\fcolorbox[rgb]{1.00,0.00,0.00}{1,1,1}{\strut ##1}}}}
+\@namedef{PY@tok@kc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kd}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kr}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@bp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@fm}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@vc}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vg}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vi}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vm}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sa}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sb}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sc}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@dl}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s2}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sh}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s1}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@mb}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mf}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mh}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mi}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@il}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mo}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ch}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cm}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cpf}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@c1}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cs}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+
+\def\PYZbs{\char`\\}
+\def\PYZus{\char`\_}
+\def\PYZob{\char`\{}
+\def\PYZcb{\char`\}}
+\def\PYZca{\char`\^}
+\def\PYZam{\char`\&}
+\def\PYZlt{\char`\<}
+\def\PYZgt{\char`\>}
+\def\PYZsh{\char`\#}
+\def\PYZpc{\char`\%}
+\def\PYZdl{\char`\$}
+\def\PYZhy{\char`\-}
+\def\PYZsq{\char`\'}
+\def\PYZdq{\char`\"}
+\def\PYZti{\char`\~}
+% for compatibility with earlier versions
+\def\PYZat{@}
+\def\PYZlb{[}
+\def\PYZrb{]}
+\makeatother
+
+
+    % For linebreaks inside Verbatim environment from package fancyvrb.
+    \makeatletter
+        \newbox\Wrappedcontinuationbox
+        \newbox\Wrappedvisiblespacebox
+        \newcommand*\Wrappedvisiblespace {\textcolor{red}{\textvisiblespace}}
+        \newcommand*\Wrappedcontinuationsymbol {\textcolor{red}{\llap{\tiny$\m@th\hookrightarrow$}}}
+        \newcommand*\Wrappedcontinuationindent {3ex }
+        \newcommand*\Wrappedafterbreak {\kern\Wrappedcontinuationindent\copy\Wrappedcontinuationbox}
+        % Take advantage of the already applied Pygments mark-up to insert
+        % potential linebreaks for TeX processing.
+        %        {, <, #, %, $, ' and ": go to next line.
+        %        _, }, ^, &, >, - and ~: stay at end of broken line.
+        % Use of \textquotesingle for straight quote.
+        \newcommand*\Wrappedbreaksatspecials {%
+            \def\PYGZus{\discretionary{\char`\_}{\Wrappedafterbreak}{\char`\_}}%
+            \def\PYGZob{\discretionary{}{\Wrappedafterbreak\char`\{}{\char`\{}}%
+            \def\PYGZcb{\discretionary{\char`\}}{\Wrappedafterbreak}{\char`\}}}%
+            \def\PYGZca{\discretionary{\char`\^}{\Wrappedafterbreak}{\char`\^}}%
+            \def\PYGZam{\discretionary{\char`\&}{\Wrappedafterbreak}{\char`\&}}%
+            \def\PYGZlt{\discretionary{}{\Wrappedafterbreak\char`\<}{\char`\<}}%
+            \def\PYGZgt{\discretionary{\char`\>}{\Wrappedafterbreak}{\char`\>}}%
+            \def\PYGZsh{\discretionary{}{\Wrappedafterbreak\char`\#}{\char`\#}}%
+            \def\PYGZpc{\discretionary{}{\Wrappedafterbreak\char`\%}{\char`\%}}%
+            \def\PYGZdl{\discretionary{}{\Wrappedafterbreak\char`\$}{\char`\$}}%
+            \def\PYGZhy{\discretionary{\char`\-}{\Wrappedafterbreak}{\char`\-}}%
+            \def\PYGZsq{\discretionary{}{\Wrappedafterbreak\textquotesingle}{\textquotesingle}}%
+            \def\PYGZdq{\discretionary{}{\Wrappedafterbreak\char`\"}{\char`\"}}%
+            \def\PYGZti{\discretionary{\char`\~}{\Wrappedafterbreak}{\char`\~}}%
+        }
+        % Some characters . , ; ? ! / are not pygmentized.
+        % This macro makes them "active" and they will insert potential linebreaks
+        \newcommand*\Wrappedbreaksatpunct {%
+            \lccode`\~`\.\lowercase{\def~}{\discretionary{\hbox{\char`\.}}{\Wrappedafterbreak}{\hbox{\char`\.}}}%
+            \lccode`\~`\,\lowercase{\def~}{\discretionary{\hbox{\char`\,}}{\Wrappedafterbreak}{\hbox{\char`\,}}}%
+            \lccode`\~`\;\lowercase{\def~}{\discretionary{\hbox{\char`\;}}{\Wrappedafterbreak}{\hbox{\char`\;}}}%
+            \lccode`\~`\:\lowercase{\def~}{\discretionary{\hbox{\char`\:}}{\Wrappedafterbreak}{\hbox{\char`\:}}}%
+            \lccode`\~`\?\lowercase{\def~}{\discretionary{\hbox{\char`\?}}{\Wrappedafterbreak}{\hbox{\char`\?}}}%
+            \lccode`\~`\!\lowercase{\def~}{\discretionary{\hbox{\char`\!}}{\Wrappedafterbreak}{\hbox{\char`\!}}}%
+            \lccode`\~`\/\lowercase{\def~}{\discretionary{\hbox{\char`\/}}{\Wrappedafterbreak}{\hbox{\char`\/}}}%
+            \catcode`\.\active
+            \catcode`\,\active
+            \catcode`\;\active
+            \catcode`\:\active
+            \catcode`\?\active
+            \catcode`\!\active
+            \catcode`\/\active
+            \lccode`\~`\~
+        }
+    \makeatother
+
+    \let\OriginalVerbatim=\Verbatim
+    \makeatletter
+    \renewcommand{\Verbatim}[1][1]{%
+        %\parskip\z@skip
+        \sbox\Wrappedcontinuationbox {\Wrappedcontinuationsymbol}%
+        \sbox\Wrappedvisiblespacebox {\FV@SetupFont\Wrappedvisiblespace}%
+        \def\FancyVerbFormatLine ##1{\hsize\linewidth
+            \vtop{\raggedright\hyphenpenalty\z@\exhyphenpenalty\z@
+                \doublehyphendemerits\z@\finalhyphendemerits\z@
+                \strut ##1\strut}%
+        }%
+        % If the linebreak is at a space, the latter will be displayed as visible
+        % space at end of first line, and a continuation symbol starts next line.
+        % Stretch/shrink are however usually zero for typewriter font.
+        \def\FV@Space {%
+            \nobreak\hskip\z@ plus\fontdimen3\font minus\fontdimen4\font
+            \discretionary{\copy\Wrappedvisiblespacebox}{\Wrappedafterbreak}
+            {\kern\fontdimen2\font}%
+        }%
+
+        % Allow breaks at special characters using \PYG... macros.
+        \Wrappedbreaksatspecials
+        % Breaks at punctuation characters . , ; ? ! and / need catcode=\active
+        \OriginalVerbatim[#1,codes*=\Wrappedbreaksatpunct]%
+    }
+    \makeatother
+
+    % Exact colors from NB
+    \definecolor{incolor}{HTML}{303F9F}
+    \definecolor{outcolor}{HTML}{D84315}
+    \definecolor{cellborder}{HTML}{CFCFCF}
+    \definecolor{cellbackground}{HTML}{F7F7F7}
+
+    % prompt
+    \makeatletter
+    \newcommand{\boxspacing}{\kern\kvtcb@left@rule\kern\kvtcb@boxsep}
+    \makeatother
+    \newcommand{\prompt}[4]{
+        {\ttfamily\llap{{\color{#2}[#3]:\hspace{3pt}#4}}\vspace{-\baselineskip}}
+    }
+    
+
+    
+    % Prevent overflowing lines due to hard-to-break entities
+    \sloppy
+    % Setup hyperref package
+    \hypersetup{
+      breaklinks=true,  % so long urls are correctly broken across lines
+      colorlinks=true,
+      urlcolor=urlcolor,
+      linkcolor=linkcolor,
+      citecolor=citecolor,
+      }
+    % Slightly bigger margins than the latex defaults
+    
+    \geometry{verbose,tmargin=1in,bmargin=1in,lmargin=1in,rmargin=1in}
+    
+    
+
+\begin{document}
+    
+    \maketitle
+    
+    
+
+    
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{1}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{scipy}\PY{n+nn}{.}\PY{n+nn}{io}
+\PY{k+kn}{from} \PY{n+nn}{pathlib} \PY{k+kn}{import} \PY{n}{Path}
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} Configuration \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{c+c1}{\PYZsh{} Get the my home directory}
+\PY{n}{home\PYZus{}dir} \PY{o}{=} \PY{n}{Path}\PY{o}{.}\PY{n}{home}\PY{p}{(}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Define the path to the specific .mat file}
+\PY{c+c1}{\PYZsh{} We start with Subject 1, Exercise 1}
+\PY{n}{file\PYZus{}path} \PY{o}{=} \PY{n}{home\PYZus{}dir} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Documents}\PY{l+s+s2}{\PYZdq{}} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mini}\PY{l+s+s2}{\PYZdq{}} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{dataset}\PY{l+s+s2}{\PYZdq{}} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{s1}\PY{l+s+s2}{\PYZdq{}} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{S1\PYZus{}A1\PYZus{}E1.mat}\PY{l+s+s2}{\PYZdq{}}
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Loading data from: }\PY{l+s+si}{\PYZob{}}\PY{n}{file\PYZus{}path}\PY{l+s+si}{\PYZcb{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Load the .mat file}
+\PY{k}{try}\PY{p}{:}
+    \PY{n}{mat} \PY{o}{=} \PY{n}{scipy}\PY{o}{.}\PY{n}{io}\PY{o}{.}\PY{n}{loadmat}\PY{p}{(}\PY{n}{file\PYZus{}path}\PY{p}{)}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🔬 Data Inspection \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{File loaded successfully. Variables found:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Keys: }\PY{l+s+si}{\PYZob{}}\PY{n+nb}{list}\PY{p}{(}\PY{n}{mat}\PY{o}{.}\PY{n}{keys}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{l+s+si}{\PYZcb{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} Store the key variables}
+    \PY{n}{emg\PYZus{}data} \PY{o}{=} \PY{n}{mat}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{emg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+    \PY{n}{labels} \PY{o}{=} \PY{n}{mat}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{restimulus}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+    \PY{n}{repetitions} \PY{o}{=} \PY{n}{mat}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{repetition}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+
+    \PY{c+c1}{\PYZsh{} Print the shapes}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  EMG Data Shape:    }\PY{l+s+si}{\PYZob{}}\PY{n}{emg\PYZus{}data}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{  (Samples, Channels)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Labels Shape:      }\PY{l+s+si}{\PYZob{}}\PY{n}{labels}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{  (Samples, 1)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Repetitions Shape: }\PY{l+s+si}{\PYZob{}}\PY{n}{repetitions}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{  (Samples, 1)}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} Verify alignment}
+    \PY{k}{if} \PY{p}{(}\PY{n}{emg\PYZus{}data}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]} \PY{o}{==} \PY{n}{labels}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]} \PY{o}{==} \PY{n}{repetitions}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{)}\PY{p}{:}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ [SUCCESS] EMG, labels, and repetitions are all aligned.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Total samples (rows): }\PY{l+s+si}{\PYZob{}}\PY{n}{emg\PYZus{}data}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{k}{else}\PY{p}{:}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{❌ [ERROR] Data arrays are not aligned. This is a problem.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{k}{except} \PY{n+ne}{FileNotFoundError}\PY{p}{:}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{❌ [ERROR] File not found at }\PY{l+s+si}{\PYZob{}}\PY{n}{file\PYZus{}path}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Please check that the }\PY{l+s+s2}{\PYZsq{}}\PY{l+s+s2}{s1}\PY{l+s+s2}{\PYZsq{}}\PY{l+s+s2}{ folder and }\PY{l+s+s2}{\PYZsq{}}\PY{l+s+s2}{S1\PYZus{}A1\PYZus{}E1.mat}\PY{l+s+s2}{\PYZsq{}}\PY{l+s+s2}{ file exist in your }\PY{l+s+s2}{\PYZsq{}}\PY{l+s+s2}{dataset}\PY{l+s+s2}{\PYZsq{}}\PY{l+s+s2}{ directory.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{k}{except} \PY{n+ne}{Exception} \PY{k}{as} \PY{n}{e}\PY{p}{:}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{❌ [ERROR] An error occurred. You may need to install }\PY{l+s+s2}{\PYZsq{}}\PY{l+s+s2}{scipy}\PY{l+s+s2}{\PYZsq{}}\PY{l+s+s2}{.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Run this in a new cell or in your terminal: !pip install scipy}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Full error: }\PY{l+s+si}{\PYZob{}}\PY{n}{e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Loading data from: /home/arj010/Documents/mini/dataset/s1/S1\_A1\_E1.mat
+
+--- 🔬 Data Inspection ---
+File loaded successfully. Variables found:
+Keys: ['\_\_header\_\_', '\_\_version\_\_', '\_\_globals\_\_', 'emg', 'stimulus', 'glove',
+'subject', 'exercise', 'repetition', 'restimulus', 'rerepetition']
+
+  EMG Data Shape:    (101014, 10)  (Samples, Channels)
+  Labels Shape:      (101014, 1)  (Samples, 1)
+  Repetitions Shape: (101014, 1)  (Samples, 1)
+
+✅ [SUCCESS] EMG, labels, and repetitions are all aligned.
+Total samples (rows): 101014
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+/usr/lib/python3/dist-packages/scipy/\_\_init\_\_.py:146: UserWarning: A NumPy
+version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected
+version 1.26.1
+  warnings.warn(f"A NumPy version >=\{np\_minversion\} and <\{np\_maxversion\}"
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{2}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{scipy}\PY{n+nn}{.}\PY{n+nn}{io}
+\PY{k+kn}{from} \PY{n+nn}{pathlib} \PY{k+kn}{import} \PY{n}{Path}
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} Configuration \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{n}{home\PYZus{}dir} \PY{o}{=} \PY{n}{Path}\PY{o}{.}\PY{n}{home}\PY{p}{(}\PY{p}{)}
+\PY{n}{subject\PYZus{}dir} \PY{o}{=} \PY{n}{home\PYZus{}dir} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Documents}\PY{l+s+s2}{\PYZdq{}} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mini}\PY{l+s+s2}{\PYZdq{}} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{dataset}\PY{l+s+s2}{\PYZdq{}} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{s1}\PY{l+s+s2}{\PYZdq{}}
+\PY{n}{files\PYZus{}to\PYZus{}load} \PY{o}{=} \PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{S1\PYZus{}A1\PYZus{}E1.mat}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{S1\PYZus{}A1\PYZus{}E2.mat}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{S1\PYZus{}A1\PYZus{}E3.mat}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Loading and combining files for Subject 1 from: }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}dir}\PY{l+s+si}{\PYZcb{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Create empty lists to hold the data from each file}
+\PY{n}{all\PYZus{}emg} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+\PY{n}{all\PYZus{}labels} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+\PY{n}{all\PYZus{}repetitions} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+
+\PY{k}{try}\PY{p}{:}
+    \PY{k}{for} \PY{n}{file\PYZus{}name} \PY{o+ow}{in} \PY{n}{files\PYZus{}to\PYZus{}load}\PY{p}{:}
+        \PY{n}{file\PYZus{}path} \PY{o}{=} \PY{n}{subject\PYZus{}dir} \PY{o}{/} \PY{n}{file\PYZus{}name}
+        
+        \PY{k}{if} \PY{o+ow}{not} \PY{n}{file\PYZus{}path}\PY{o}{.}\PY{n}{is\PYZus{}file}\PY{p}{(}\PY{p}{)}\PY{p}{:}
+            \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  [Warning] File not found: }\PY{l+s+si}{\PYZob{}}\PY{n}{file\PYZus{}name}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{. Skipping.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+            \PY{k}{continue}
+            
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  \PYZhy{}\PYZgt{} Loading }\PY{l+s+si}{\PYZob{}}\PY{n}{file\PYZus{}name}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{n}{mat} \PY{o}{=} \PY{n}{scipy}\PY{o}{.}\PY{n}{io}\PY{o}{.}\PY{n}{loadmat}\PY{p}{(}\PY{n}{file\PYZus{}path}\PY{p}{)}
+        
+        \PY{c+c1}{\PYZsh{} Append the data from this file to our lists}
+        \PY{n}{all\PYZus{}emg}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{mat}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{emg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}
+        \PY{n}{all\PYZus{}labels}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{mat}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{restimulus}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}
+        \PY{n}{all\PYZus{}repetitions}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{mat}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{repetition}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} Check if we actually loaded anything}
+    \PY{k}{if} \PY{o+ow}{not} \PY{n}{all\PYZus{}emg}\PY{p}{:}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{❌ [ERROR] No data was loaded. Please check file paths.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{k}{else}\PY{p}{:}
+        \PY{c+c1}{\PYZsh{} Combine the lists of arrays into single, large NumPy arrays}
+        \PY{c+c1}{\PYZsh{} np.vstack() stacks arrays vertically (on top of each other)}
+        \PY{n}{full\PYZus{}emg\PYZus{}data} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{vstack}\PY{p}{(}\PY{n}{all\PYZus{}emg}\PY{p}{)}
+        \PY{n}{full\PYZus{}labels} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{vstack}\PY{p}{(}\PY{n}{all\PYZus{}labels}\PY{p}{)}
+        \PY{n}{full\PYZus{}repetitions} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{vstack}\PY{p}{(}\PY{n}{all\PYZus{}repetitions}\PY{p}{)}
+        
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🔬 Combined Data Inspection \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Combined EMG Shape:    }\PY{l+s+si}{\PYZob{}}\PY{n}{full\PYZus{}emg\PYZus{}data}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Combined Labels Shape: }\PY{l+s+si}{\PYZob{}}\PY{n}{full\PYZus{}labels}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Combined Reps Shape:   }\PY{l+s+si}{\PYZob{}}\PY{n}{full\PYZus{}repetitions}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ [SUCCESS] All exercise files for Subject 1 are loaded and combined.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{k}{except} \PY{n+ne}{Exception} \PY{k}{as} \PY{n}{e}\PY{p}{:}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{❌ [ERROR] An error occurred during loading: }\PY{l+s+si}{\PYZob{}}\PY{n}{e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Loading and combining files for Subject 1 from:
+/home/arj010/Documents/mini/dataset/s1
+
+  -> Loading S1\_A1\_E1.mat{\ldots}
+  -> Loading S1\_A1\_E2.mat{\ldots}
+  -> Loading S1\_A1\_E3.mat{\ldots}
+
+--- 🔬 Combined Data Inspection ---
+  Combined EMG Shape:    (471483, 10)
+  Combined Labels Shape: (471483, 1)
+  Combined Reps Shape:   (471483, 1)
+
+✅ [SUCCESS] All exercise files for Subject 1 are loaded and combined.
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{3}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{from} \PY{n+nn}{scipy}\PY{n+nn}{.}\PY{n+nn}{signal} \PY{k+kn}{import} \PY{n}{butter}\PY{p}{,} \PY{n}{sosfiltfilt}
+\PY{k+kn}{import} \PY{n+nn}{matplotlib}\PY{n+nn}{.}\PY{n+nn}{pyplot} \PY{k}{as} \PY{n+nn}{plt}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} Filter Configuration \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{c+c1}{\PYZsh{} From the 2015 paper (Atzori et al.):}
+\PY{c+c1}{\PYZsh{} \PYZdq{}low\PYZhy{}pass filter the sEMG signals at a cutoff frequency}
+\PY{c+c1}{\PYZsh{} of 5 Hz using a zero\PYZhy{}phase second\PYZhy{}order Butterworth filter.\PYZdq{} }
+\PY{n}{FS} \PY{o}{=} \PY{l+m+mi}{100}  \PY{c+c1}{\PYZsh{} Sampling frequency is 100 Hz}
+\PY{n}{CUTOFF} \PY{o}{=} \PY{l+m+mi}{5}  \PY{c+c1}{\PYZsh{} Cutoff frequency is 5 Hz}
+\PY{n}{ORDER} \PY{o}{=} \PY{l+m+mi}{2}   \PY{c+c1}{\PYZsh{} Second\PYZhy{}order filter}
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Filtering EMG data...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{k}{try}\PY{p}{:}
+    \PY{c+c1}{\PYZsh{} 1. Create the filter}
+    \PY{c+c1}{\PYZsh{} \PYZsq{}sos\PYZsq{} (second\PYZhy{}order sections) format is numerically stable}
+    \PY{n}{sos} \PY{o}{=} \PY{n}{butter}\PY{p}{(}\PY{n}{ORDER}\PY{p}{,} \PY{n}{CUTOFF}\PY{p}{,} \PY{n}{btype}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{low}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{fs}\PY{o}{=}\PY{n}{FS}\PY{p}{,} \PY{n}{output}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{sos}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} 2. Apply the filter}
+    \PY{c+c1}{\PYZsh{} \PYZsq{}sosfiltfilt\PYZsq{} applies the filter forward and backward,}
+    \PY{c+c1}{\PYZsh{} ensuring \PYZdq{}zero\PYZhy{}phase\PYZdq{} (no time delay is introduced).}
+    \PY{c+c1}{\PYZsh{} axis=0 applies the filter down each column (channel)}
+    \PY{n}{filtered\PYZus{}emg\PYZus{}data} \PY{o}{=} \PY{n}{sosfiltfilt}\PY{p}{(}\PY{n}{sos}\PY{p}{,} \PY{n}{full\PYZus{}emg\PYZus{}data}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{0}\PY{p}{)}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ [SUCCESS] Filtering complete.}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Original data shape: }\PY{l+s+si}{\PYZob{}}\PY{n}{full\PYZus{}emg\PYZus{}data}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Filtered data shape: }\PY{l+s+si}{\PYZob{}}\PY{n}{filtered\PYZus{}emg\PYZus{}data}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    
+    \PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 🔬 Verification Plot \PYZhy{}\PYZhy{}\PYZhy{}}
+    \PY{c+c1}{\PYZsh{} Plot 10 seconds of channel 1 (raw vs. filtered)}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Plotting verification graph...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    
+    \PY{c+c1}{\PYZsh{} Get 1000 samples (10 seconds)}
+    \PY{n}{sample\PYZus{}range} \PY{o}{=} \PY{n+nb}{slice}\PY{p}{(}\PY{l+m+mi}{15000}\PY{p}{,} \PY{l+m+mi}{16000}\PY{p}{)}
+    \PY{n}{time} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{arange}\PY{p}{(}\PY{l+m+mi}{0}\PY{p}{,} \PY{l+m+mi}{1000}\PY{p}{)} \PY{o}{/} \PY{n}{FS}
+    
+    \PY{n}{plt}\PY{o}{.}\PY{n}{figure}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{15}\PY{p}{,} \PY{l+m+mi}{6}\PY{p}{)}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{time}\PY{p}{,} \PY{n}{full\PYZus{}emg\PYZus{}data}\PY{p}{[}\PY{n}{sample\PYZus{}range}\PY{p}{,} \PY{l+m+mi}{0}\PY{p}{]}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Raw EMG (Channel 1)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.7}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{time}\PY{p}{,} \PY{n}{filtered\PYZus{}emg\PYZus{}data}\PY{p}{[}\PY{n}{sample\PYZus{}range}\PY{p}{,} \PY{l+m+mi}{0}\PY{p}{]}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Filtered EMG (5Hz Low\PYZhy{}pass)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{linewidth}\PY{o}{=}\PY{l+m+mi}{3}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{title}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Verification: Raw vs. Filtered EMG (10 seconds)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{xlabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Time (s)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{ylabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{EMG Amplitude}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{grid}\PY{p}{(}\PY{k+kc}{True}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+
+\PY{k}{except} \PY{n+ne}{Exception} \PY{k}{as} \PY{n}{e}\PY{p}{:}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{❌ [ERROR] An error occurred during filtering.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{You may need to install }\PY{l+s+s2}{\PYZsq{}}\PY{l+s+s2}{matplotlib}\PY{l+s+s2}{\PYZsq{}}\PY{l+s+s2}{: !pip install matplotlib}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Full error: }\PY{l+s+si}{\PYZob{}}\PY{n}{e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Filtering EMG data{\ldots}
+✅ [SUCCESS] Filtering complete.
+
+  Original data shape: (471483, 10)
+  Filtered data shape: (471483, 10)
+
+Plotting verification graph{\ldots}
+    \end{Verbatim}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{output_2_1.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{4}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+\PY{k+kn}{from} \PY{n+nn}{numpy}\PY{n+nn}{.}\PY{n+nn}{lib}\PY{n+nn}{.}\PY{n+nn}{stride\PYZus{}tricks} \PY{k+kn}{import} \PY{n}{sliding\PYZus{}window\PYZus{}view}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} Windowing Configuration \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{c+c1}{\PYZsh{} From the 2015 paper (Atzori et al.):}
+\PY{n}{WIN\PYZus{}LEN\PYZus{}MS} \PY{o}{=} \PY{l+m+mi}{400}  \PY{c+c1}{\PYZsh{} Window length in milliseconds}
+\PY{n}{WIN\PYZus{}STRIDE\PYZus{}MS} \PY{o}{=} \PY{l+m+mi}{10}   \PY{c+c1}{\PYZsh{} Window stride (increment) in milliseconds}
+
+\PY{n}{FS} \PY{o}{=} \PY{l+m+mi}{100} \PY{c+c1}{\PYZsh{} Sampling frequency (100 Hz)}
+
+\PY{c+c1}{\PYZsh{} Convert from ms to samples}
+\PY{n}{win\PYZus{}length} \PY{o}{=} \PY{n+nb}{int}\PY{p}{(}\PY{n}{FS} \PY{o}{*} \PY{p}{(}\PY{n}{WIN\PYZus{}LEN\PYZus{}MS} \PY{o}{/} \PY{l+m+mi}{1000}\PY{p}{)}\PY{p}{)} \PY{c+c1}{\PYZsh{} 100 * 0.4 = 40 samples}
+\PY{n}{win\PYZus{}stride} \PY{o}{=} \PY{n+nb}{int}\PY{p}{(}\PY{n}{FS} \PY{o}{*} \PY{p}{(}\PY{n}{WIN\PYZus{}STRIDE\PYZus{}MS} \PY{o}{/} \PY{l+m+mi}{1000}\PY{p}{)}\PY{p}{)} \PY{c+c1}{\PYZsh{} 100 * 0.01 = 1 sample}
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Windowing filtered EMG data...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Window Length: }\PY{l+s+si}{\PYZob{}}\PY{n}{win\PYZus{}length}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ samples (}\PY{l+s+si}{\PYZob{}}\PY{n}{WIN\PYZus{}LEN\PYZus{}MS}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ms)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Window Stride: }\PY{l+s+si}{\PYZob{}}\PY{n}{win\PYZus{}stride}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ samples (}\PY{l+s+si}{\PYZob{}}\PY{n}{WIN\PYZus{}STRIDE\PYZus{}MS}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ms)}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{k}{try}\PY{p}{:}
+    \PY{c+c1}{\PYZsh{} 1. Create the sliding windows for the EMG data}
+    \PY{c+c1}{\PYZsh{}    Input shape: (471483, 10)}
+    \PY{c+c1}{\PYZsh{}    This creates a \PYZdq{}view\PYZdq{} of the data without copying memory}
+    \PY{n}{windows\PYZus{}emg} \PY{o}{=} \PY{n}{sliding\PYZus{}window\PYZus{}view}\PY{p}{(}\PY{n}{filtered\PYZus{}emg\PYZus{}data}\PY{p}{,} 
+                                      \PY{n}{window\PYZus{}shape}\PY{o}{=}\PY{p}{(}\PY{n}{win\PYZus{}length}\PY{p}{,}\PY{p}{)}\PY{p}{,} 
+                                      \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{0}\PY{p}{)}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{win\PYZus{}stride}\PY{p}{]}
+    
+    \PY{c+c1}{\PYZsh{}    Output shape will be: (num\PYZus{}windows, num\PYZus{}channels, window\PYZus{}length)}
+    \PY{c+c1}{\PYZsh{}    e.g., (471444, 10, 40)}
+    
+    \PY{c+c1}{\PYZsh{} 2. Create the labels for each window}
+    \PY{c+c1}{\PYZsh{}    The paper [cite: 327\PYZhy{}328] labels each window with the label}
+    \PY{c+c1}{\PYZsh{}    of the *most recent sample* in that window.}
+    \PY{c+c1}{\PYZsh{}    This is simply the label at the *end* of each window\PYZsq{}s time range.}
+    
+    \PY{c+c1}{\PYZsh{} We must chop off the first (win\PYZus{}length \PYZhy{} 1) labels, }
+    \PY{c+c1}{\PYZsh{} as they don\PYZsq{}t have a full window preceding them.}
+    \PY{n}{num\PYZus{}windows} \PY{o}{=} \PY{n}{windows\PYZus{}emg}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}
+    
+    \PY{c+c1}{\PYZsh{} Select the labels from the end of the first window onwards}
+    \PY{n}{window\PYZus{}labels} \PY{o}{=} \PY{n}{full\PYZus{}labels}\PY{p}{[}\PY{n}{win\PYZus{}length} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{:}\PY{p}{]}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{win\PYZus{}stride}\PY{p}{]}
+    
+    \PY{c+c1}{\PYZsh{} Select the repetitions similarly}
+    \PY{n}{window\PYZus{}repetitions} \PY{o}{=} \PY{n}{full\PYZus{}repetitions}\PY{p}{[}\PY{n}{win\PYZus{}length} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{:}\PY{p}{]}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{win\PYZus{}stride}\PY{p}{]}
+    
+    \PY{c+c1}{\PYZsh{} Final check on shapes}
+    \PY{k}{assert} \PY{n}{num\PYZus{}windows} \PY{o}{==} \PY{n}{window\PYZus{}labels}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]} \PY{o}{==} \PY{n}{window\PYZus{}repetitions}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}
+
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🔬 Windowing Inspection \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Original EMG shape:    }\PY{l+s+si}{\PYZob{}}\PY{n}{filtered\PYZus{}emg\PYZus{}data}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Windowed EMG shape:    }\PY{l+s+si}{\PYZob{}}\PY{n}{windows\PYZus{}emg}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{                       (Num Windows, Num Channels, Window Length)}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Windowed Labels shape: }\PY{l+s+si}{\PYZob{}}\PY{n}{window\PYZus{}labels}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Windowed Reps shape:   }\PY{l+s+si}{\PYZob{}}\PY{n}{window\PYZus{}repetitions}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ [SUCCESS] Windowing complete. Data is ready for feature extraction.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{k}{except} \PY{n+ne}{Exception} \PY{k}{as} \PY{n}{e}\PY{p}{:}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{❌ [ERROR] An error occurred during windowing.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Full error: }\PY{l+s+si}{\PYZob{}}\PY{n}{e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Windowing filtered EMG data{\ldots}
+  Window Length: 40 samples (400ms)
+  Window Stride: 1 samples (10ms)
+
+--- 🔬 Windowing Inspection ---
+  Original EMG shape:    (471483, 10)
+  Windowed EMG shape:    (471444, 10, 40)
+                       (Num Windows, Num Channels, Window Length)
+
+  Windowed Labels shape: (471444, 1)
+  Windowed Reps shape:   (471444, 1)
+
+✅ [SUCCESS] Windowing complete. Data is ready for feature extraction.
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{5}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Extracting features (MAV) from windowed data...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{k}{try}\PY{p}{:}
+    \PY{c+c1}{\PYZsh{} 1. Calculate Mean Absolute Value (MAV)}
+    \PY{c+c1}{\PYZsh{}    We take the absolute value of the windowed data,}
+    \PY{c+c1}{\PYZsh{}    then calculate the mean along the last axis (axis=2).}
+    \PY{c+c1}{\PYZsh{}    Input shape: (471444, 10, 40)}
+    \PY{n}{features\PYZus{}mav} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{mean}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{abs}\PY{p}{(}\PY{n}{windows\PYZus{}emg}\PY{p}{)}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{)}
+    
+    \PY{c+c1}{\PYZsh{}    Output shape: (471444, 10)}
+    
+    \PY{c+c1}{\PYZsh{} 2. Reshape labels and repetitions for convenience}
+    \PY{c+c1}{\PYZsh{}    We \PYZdq{}squeeze\PYZdq{} them from (N, 1) to (N,)}
+    \PY{n}{labels} \PY{o}{=} \PY{n}{window\PYZus{}labels}\PY{o}{.}\PY{n}{squeeze}\PY{p}{(}\PY{p}{)}
+    \PY{n}{repetitions} \PY{o}{=} \PY{n}{window\PYZus{}repetitions}\PY{o}{.}\PY{n}{squeeze}\PY{p}{(}\PY{p}{)}
+
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🔬 Feature Extraction Inspection \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Original windowed shape: }\PY{l+s+si}{\PYZob{}}\PY{n}{windows\PYZus{}emg}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Feature matrix (X) shape:  }\PY{l+s+si}{\PYZob{}}\PY{n}{features\PYZus{}mav}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{                       (Num Windows, Num Features)}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Labels vector (y) shape: }\PY{l+s+si}{\PYZob{}}\PY{n}{labels}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Reps vector shape:     }\PY{l+s+si}{\PYZob{}}\PY{n}{repetitions}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ [SUCCESS] Feature extraction complete. Data is ready for splitting.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{k}{except} \PY{n+ne}{Exception} \PY{k}{as} \PY{n}{e}\PY{p}{:}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{❌ [ERROR] An error occurred during feature extraction.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Full error: }\PY{l+s+si}{\PYZob{}}\PY{n}{e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Extracting features (MAV) from windowed data{\ldots}
+--- 🔬 Feature Extraction Inspection ---
+  Original windowed shape: (471444, 10, 40)
+  Feature matrix (X) shape:  (471444, 10)
+                       (Num Windows, Num Features)
+
+  Labels vector (y) shape: (471444,)
+  Reps vector shape:     (471444,)
+
+✅ [SUCCESS] Feature extraction complete. Data is ready for splitting.
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{6}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Splitting data into Training and Testing sets...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} Splitting Configuration \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{c+c1}{\PYZsh{} From the 2015 paper (Atzori et al.):}
+\PY{n}{train\PYZus{}reps} \PY{o}{=} \PY{p}{[}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{3}\PY{p}{,} \PY{l+m+mi}{4}\PY{p}{,} \PY{l+m+mi}{5}\PY{p}{,} \PY{l+m+mi}{9}\PY{p}{]}
+\PY{n}{test\PYZus{}reps} \PY{o}{=} \PY{p}{[}\PY{l+m+mi}{2}\PY{p}{,} \PY{l+m+mi}{6}\PY{p}{,} \PY{l+m+mi}{7}\PY{p}{,} \PY{l+m+mi}{8}\PY{p}{,} \PY{l+m+mi}{10}\PY{p}{]}
+
+\PY{c+c1}{\PYZsh{} Subsampling factor for the training set }
+\PY{n}{SUBSAMPLE\PYZus{}FACTOR} \PY{o}{=} \PY{l+m+mi}{10}
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}}
+
+\PY{k}{try}\PY{p}{:}
+    \PY{c+c1}{\PYZsh{} 1. Create boolean masks for training and testing}
+    \PY{c+c1}{\PYZsh{} np.isin() checks if each element in \PYZsq{}repetitions\PYZsq{} is in our \PYZsq{}train\PYZus{}reps\PYZsq{} list}
+    \PY{n}{train\PYZus{}mask} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{isin}\PY{p}{(}\PY{n}{repetitions}\PY{p}{,} \PY{n}{train\PYZus{}reps}\PY{p}{)}
+    \PY{n}{test\PYZus{}mask} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{isin}\PY{p}{(}\PY{n}{repetitions}\PY{p}{,} \PY{n}{test\PYZus{}reps}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} 2. Apply the masks to create the main data splits}
+    \PY{n}{X\PYZus{}train\PYZus{}full} \PY{o}{=} \PY{n}{features\PYZus{}mav}\PY{p}{[}\PY{n}{train\PYZus{}mask}\PY{p}{]}
+    \PY{n}{y\PYZus{}train\PYZus{}full} \PY{o}{=} \PY{n}{labels}\PY{p}{[}\PY{n}{train\PYZus{}mask}\PY{p}{]}
+    
+    \PY{n}{X\PYZus{}test} \PY{o}{=} \PY{n}{features\PYZus{}mav}\PY{p}{[}\PY{n}{test\PYZus{}mask}\PY{p}{]}
+    \PY{n}{y\PYZus{}test} \PY{o}{=} \PY{n}{labels}\PY{p}{[}\PY{n}{test\PYZus{}mask}\PY{p}{]}
+
+    \PY{c+c1}{\PYZsh{} 3. Subsample the training set}
+    \PY{c+c1}{\PYZsh{} As per the paper, to reduce computation time }
+    \PY{n}{X\PYZus{}train} \PY{o}{=} \PY{n}{X\PYZus{}train\PYZus{}full}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{SUBSAMPLE\PYZus{}FACTOR}\PY{p}{]}
+    \PY{n}{y\PYZus{}train} \PY{o}{=} \PY{n}{y\PYZus{}train\PYZus{}full}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{SUBSAMPLE\PYZus{}FACTOR}\PY{p}{]}
+
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🔬 Data Split Inspection \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Total windows:    }\PY{l+s+si}{\PYZob{}}\PY{n}{features\PYZus{}mav}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Full training windows: }\PY{l+s+si}{\PYZob{}}\PY{n}{X\PYZus{}train\PYZus{}full}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Test windows:          }\PY{l+s+si}{\PYZob{}}\PY{n}{X\PYZus{}test}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} Subsampling (as per paper) \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Subsampled X\PYZus{}train shape: }\PY{l+s+si}{\PYZob{}}\PY{n}{X\PYZus{}train}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Subsampled y\PYZus{}train shape: }\PY{l+s+si}{\PYZob{}}\PY{n}{y\PYZus{}train}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ [SUCCESS] Data is split and ready for model training.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{You now have: X\PYZus{}train, y\PYZus{}train, X\PYZus{}test, y\PYZus{}test}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{k}{except} \PY{n+ne}{Exception} \PY{k}{as} \PY{n}{e}\PY{p}{:}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{❌ [ERROR] An error occurred during splitting.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Full error: }\PY{l+s+si}{\PYZob{}}\PY{n}{e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Splitting data into Training and Testing sets{\ldots}
+--- 🔬 Data Split Inspection ---
+  Total windows:    471444
+  Full training windows: 134464
+  Test windows:          134394
+
+--- Subsampling (as per paper) ---
+  Subsampled X\_train shape: (13447, 10)
+  Subsampled y\_train shape: (13447,)
+
+✅ [SUCCESS] Data is split and ready for model training.
+You now have: X\_train, y\_train, X\_test, y\_test
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{7}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{discriminant\PYZus{}analysis} \PY{k+kn}{import} \PY{n}{LinearDiscriminantAnalysis}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{metrics} \PY{k+kn}{import} \PY{n}{accuracy\PYZus{}score}\PY{p}{,} \PY{n}{confusion\PYZus{}matrix}
+\PY{k+kn}{import} \PY{n+nn}{time}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} Model 1: Baseline (LDA) \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Training LDA on }\PY{l+s+si}{\PYZob{}}\PY{n}{X\PYZus{}train}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ samples...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} 1. Initialize the classifier}
+\PY{n}{lda} \PY{o}{=} \PY{n}{LinearDiscriminantAnalysis}\PY{p}{(}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} 2. Train the model}
+\PY{n}{start\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+\PY{n}{lda}\PY{o}{.}\PY{n}{fit}\PY{p}{(}\PY{n}{X\PYZus{}train}\PY{p}{,} \PY{n}{y\PYZus{}train}\PY{p}{)}
+\PY{n}{end\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ Training complete in }\PY{l+s+si}{\PYZob{}}\PY{n}{end\PYZus{}time}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{start\PYZus{}time}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ seconds.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} 3. Test the model}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{Testing model on X\PYZus{}test...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{start\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+\PY{n}{y\PYZus{}pred} \PY{o}{=} \PY{n}{lda}\PY{o}{.}\PY{n}{predict}\PY{p}{(}\PY{n}{X\PYZus{}test}\PY{p}{)}
+\PY{n}{end\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ Prediction complete in }\PY{l+s+si}{\PYZob{}}\PY{n}{end\PYZus{}time}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{start\PYZus{}time}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ seconds.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} 4. Evaluate the results}
+\PY{n}{accuracy} \PY{o}{=} \PY{n}{accuracy\PYZus{}score}\PY{p}{(}\PY{n}{y\PYZus{}test}\PY{p}{,} \PY{n}{y\PYZus{}pred}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} Note: Rest is label 0. The paper [cite: 326] tests on 53 movements (52 + rest).}
+\PY{c+c1}{\PYZsh{} We add +1 because our labels are 0\PYZhy{}indexed, but the paper counts 53 classes.}
+\PY{n}{num\PYZus{}classes} \PY{o}{=} \PY{n+nb}{len}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{unique}\PY{p}{(}\PY{n}{y\PYZus{}test}\PY{p}{)}\PY{p}{)} 
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 📊 LDA Results \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Accuracy: }\PY{l+s+si}{\PYZob{}}\PY{n}{accuracy}\PY{+w}{ }\PY{o}{*}\PY{+w}{ }\PY{l+m+mi}{100}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Number of classes: }\PY{l+s+si}{\PYZob{}}\PY{n}{num\PYZus{}classes}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} The 2015 paper  noted LDA performs poorly and \PYZdq{}do[es] not scale\PYZdq{}.}
+\PY{c+c1}{\PYZsh{} This accuracy is our baseline to beat.}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+--- Model 1: Baseline (LDA) ---
+Training LDA on 13447 samples{\ldots}
+✅ Training complete in 0.01 seconds.
+
+Testing model on X\_test{\ldots}
+✅ Prediction complete in 0.03 seconds.
+
+--- 📊 LDA Results ---
+  Accuracy: 43.28\%
+  Number of classes: 24
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{8}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{svm} \PY{k+kn}{import} \PY{n}{SVC}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{preprocessing} \PY{k+kn}{import} \PY{n}{StandardScaler}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{pipeline} \PY{k+kn}{import} \PY{n}{Pipeline}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{metrics} \PY{k+kn}{import} \PY{n}{accuracy\PYZus{}score}
+\PY{k+kn}{import} \PY{n+nn}{time}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} Model 2: Advanced (RBF SVM) \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} SVMs are sensitive to feature scaling. We\PYZsq{}ll build a}
+\PY{c+c1}{\PYZsh{} Pipeline to automatically scale the data before training.}
+\PY{n}{pipeline\PYZus{}svm} \PY{o}{=} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+    \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{StandardScaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,}
+    \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{svm}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{SVC}\PY{p}{(}\PY{n}{kernel}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{rbf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{gamma}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{auto}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{random\PYZus{}state}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{)}\PY{p}{)}
+\PY{p}{]}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Training RBF SVM on }\PY{l+s+si}{\PYZob{}}\PY{n}{X\PYZus{}train}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ samples...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{(This will take several minutes...)}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} 1. Train the model}
+\PY{n}{start\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+\PY{n}{pipeline\PYZus{}svm}\PY{o}{.}\PY{n}{fit}\PY{p}{(}\PY{n}{X\PYZus{}train}\PY{p}{,} \PY{n}{y\PYZus{}train}\PY{p}{)}
+\PY{n}{end\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ Training complete in }\PY{l+s+si}{\PYZob{}}\PY{n}{end\PYZus{}time}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{start\PYZus{}time}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ seconds.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} 2. Test the model}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{Testing model on X\PYZus{}test...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{start\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+\PY{n}{y\PYZus{}pred\PYZus{}svm} \PY{o}{=} \PY{n}{pipeline\PYZus{}svm}\PY{o}{.}\PY{n}{predict}\PY{p}{(}\PY{n}{X\PYZus{}test}\PY{p}{)}
+\PY{n}{end\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ Prediction complete in }\PY{l+s+si}{\PYZob{}}\PY{n}{end\PYZus{}time}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{start\PYZus{}time}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ seconds.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} 3. Evaluate the results}
+\PY{n}{accuracy\PYZus{}svm} \PY{o}{=} \PY{n}{accuracy\PYZus{}score}\PY{p}{(}\PY{n}{y\PYZus{}test}\PY{p}{,} \PY{n}{y\PYZus{}pred\PYZus{}svm}\PY{p}{)}
+\PY{n}{num\PYZus{}classes} \PY{o}{=} \PY{n+nb}{len}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{unique}\PY{p}{(}\PY{n}{y\PYZus{}test}\PY{p}{)}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 📊 RBF SVM Results \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Accuracy: }\PY{l+s+si}{\PYZob{}}\PY{n}{accuracy\PYZus{}svm}\PY{+w}{ }\PY{o}{*}\PY{+w}{ }\PY{l+m+mi}{100}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Number of classes: }\PY{l+s+si}{\PYZob{}}\PY{n}{num\PYZus{}classes}\PY{l+s+si}{\PYZcb{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} Comparison \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  LDA Baseline: }\PY{l+s+si}{\PYZob{}}\PY{n}{accuracy}\PY{+w}{ }\PY{o}{*}\PY{+w}{ }\PY{l+m+mi}{100}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  RBF SVM:      }\PY{l+s+si}{\PYZob{}}\PY{n}{accuracy\PYZus{}svm}\PY{+w}{ }\PY{o}{*}\PY{+w}{ }\PY{l+m+mi}{100}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Improvement:  }\PY{l+s+si}{\PYZob{}}\PY{p}{(}\PY{n}{accuracy\PYZus{}svm}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{accuracy}\PY{p}{)}\PY{+w}{ }\PY{o}{*}\PY{+w}{ }\PY{l+m+mi}{100}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+--- Model 2: Advanced (RBF SVM) ---
+Training RBF SVM on 13447 samples{\ldots}
+(This will take several minutes{\ldots})
+
+✅ Training complete in 2.58 seconds.
+
+Testing model on X\_test{\ldots}
+✅ Prediction complete in 57.33 seconds.
+
+--- 📊 RBF SVM Results ---
+  Accuracy: 64.53\%
+  Number of classes: 24
+
+--- Comparison ---
+  LDA Baseline: 43.28\%
+  RBF SVM:      64.53\%
+  Improvement:  21.25\%
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{9}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{neural\PYZus{}network} \PY{k+kn}{import} \PY{n}{MLPClassifier}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{preprocessing} \PY{k+kn}{import} \PY{n}{StandardScaler}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{pipeline} \PY{k+kn}{import} \PY{n}{Pipeline}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{metrics} \PY{k+kn}{import} \PY{n}{accuracy\PYZus{}score}
+\PY{k+kn}{import} \PY{n+nn}{time}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} Model 3: Advanced (MLP) \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} We\PYZsq{}ll use a standard scaler again, as NNs are}
+\PY{c+c1}{\PYZsh{} sensitive to feature scaling.}
+\PY{n}{pipeline\PYZus{}mlp} \PY{o}{=} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+    \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{StandardScaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,}
+    \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{mlp}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{MLPClassifier}\PY{p}{(}\PY{n}{hidden\PYZus{}layer\PYZus{}sizes}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{100}\PY{p}{,}\PY{p}{)}\PY{p}{,} \PY{c+c1}{\PYZsh{} A single hidden layer of 100 neurons}
+                           \PY{n}{max\PYZus{}iter}\PY{o}{=}\PY{l+m+mi}{500}\PY{p}{,}           \PY{c+c1}{\PYZsh{} Increase iterations for convergence}
+                           \PY{n}{activation}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{relu}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}
+                           \PY{n}{solver}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{adam}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}
+                           \PY{n}{random\PYZus{}state}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{,}
+                           \PY{n}{early\PYZus{}stopping}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}\PY{p}{)}    \PY{c+c1}{\PYZsh{} Helps prevent overfitting}
+\PY{p}{]}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Training MLP on }\PY{l+s+si}{\PYZob{}}\PY{n}{X\PYZus{}train}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ samples...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{(This should be faster than the SVM...)}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} 1. Train the model}
+\PY{n}{start\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+\PY{n}{pipeline\PYZus{}mlp}\PY{o}{.}\PY{n}{fit}\PY{p}{(}\PY{n}{X\PYZus{}train}\PY{p}{,} \PY{n}{y\PYZus{}train}\PY{p}{)}
+\PY{n}{end\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ Training complete in }\PY{l+s+si}{\PYZob{}}\PY{n}{end\PYZus{}time}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{start\PYZus{}time}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ seconds.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} 2. Test the model}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{Testing model on X\PYZus{}test...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{start\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+\PY{n}{y\PYZus{}pred\PYZus{}mlp} \PY{o}{=} \PY{n}{pipeline\PYZus{}mlp}\PY{o}{.}\PY{n}{predict}\PY{p}{(}\PY{n}{X\PYZus{}test}\PY{p}{)}
+\PY{n}{end\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ Prediction complete in }\PY{l+s+si}{\PYZob{}}\PY{n}{end\PYZus{}time}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{start\PYZus{}time}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ seconds.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} 3. Evaluate the results}
+\PY{n}{accuracy\PYZus{}mlp} \PY{o}{=} \PY{n}{accuracy\PYZus{}score}\PY{p}{(}\PY{n}{y\PYZus{}test}\PY{p}{,} \PY{n}{y\PYZus{}pred\PYZus{}mlp}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 📊 MLP Results \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Accuracy: }\PY{l+s+si}{\PYZob{}}\PY{n}{accuracy\PYZus{}mlp}\PY{+w}{ }\PY{o}{*}\PY{+w}{ }\PY{l+m+mi}{100}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🏆 Final Comparison \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Model          | Accuracy}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  \PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}|\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  1. LDA         | }\PY{l+s+si}{\PYZob{}}\PY{n}{accuracy}\PY{+w}{ }\PY{o}{*}\PY{+w}{ }\PY{l+m+mi}{100}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  2. RBF SVM     | }\PY{l+s+si}{\PYZob{}}\PY{n}{accuracy\PYZus{}svm}\PY{+w}{ }\PY{o}{*}\PY{+w}{ }\PY{l+m+mi}{100}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  3. MLP         | }\PY{l+s+si}{\PYZob{}}\PY{n}{accuracy\PYZus{}mlp}\PY{+w}{ }\PY{o}{*}\PY{+w}{ }\PY{l+m+mi}{100}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+--- Model 3: Advanced (MLP) ---
+Training MLP on 13447 samples{\ldots}
+(This should be faster than the SVM{\ldots})
+
+✅ Training complete in 5.58 seconds.
+
+Testing model on X\_test{\ldots}
+✅ Prediction complete in 0.20 seconds.
+
+--- 📊 MLP Results ---
+  Accuracy: 67.78\%
+
+--- 🏆 Final Comparison ---
+  Model          | Accuracy
+  ----------------|----------
+  1. LDA         | 43.28\%
+  2. RBF SVM     | 64.53\%
+  3. MLP         | 67.78\%
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{10}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Extracting additional features (VAR, WL)...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{k}{try}\PY{p}{:}
+    \PY{c+c1}{\PYZsh{} 1. Calculate Variance (VAR)}
+    \PY{c+c1}{\PYZsh{}    Input shape: (471444, 10, 40)}
+    \PY{n}{features\PYZus{}var} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{var}\PY{p}{(}\PY{n}{windows\PYZus{}emg}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{)}
+    \PY{c+c1}{\PYZsh{}    Output shape: (471444, 10)}
+
+    \PY{c+c1}{\PYZsh{} 2. Calculate Waveform Length (WL)}
+    \PY{c+c1}{\PYZsh{}    WL is the sum of the absolute differences between consecutive samples.}
+    \PY{c+c1}{\PYZsh{}    np.diff() calculates the difference, shape becomes (471444, 10, 39)}
+    \PY{c+c1}{\PYZsh{}    We sum the absolute values along the last axis (axis=2).}
+    \PY{n}{features\PYZus{}wl} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{sum}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{abs}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{diff}\PY{p}{(}\PY{n}{windows\PYZus{}emg}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{)}\PY{p}{)}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{)}
+    \PY{c+c1}{\PYZsh{}    Output shape: (471444, 10)}
+
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🔬 Additional Feature Inspection \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  VAR Features Shape: }\PY{l+s+si}{\PYZob{}}\PY{n}{features\PYZus{}var}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  WL Features Shape:  }\PY{l+s+si}{\PYZob{}}\PY{n}{features\PYZus{}wl}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{✅ [SUCCESS] All 3 feature sets (MAV, VAR, WL) are ready.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{k}{except} \PY{n+ne}{Exception} \PY{k}{as} \PY{n}{e}\PY{p}{:}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{❌ [ERROR] An error occurred during feature extraction.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Full error: }\PY{l+s+si}{\PYZob{}}\PY{n}{e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Extracting additional features (VAR, WL){\ldots}
+--- 🔬 Additional Feature Inspection ---
+  VAR Features Shape: (471444, 10)
+  WL Features Shape:  (471444, 10)
+
+✅ [SUCCESS] All 3 feature sets (MAV, VAR, WL) are ready.
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{11}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{time}
+\PY{k+kn}{import} \PY{n+nn}{pandas} \PY{k}{as} \PY{n+nn}{pd}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{preprocessing} \PY{k+kn}{import} \PY{n}{StandardScaler}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{pipeline} \PY{k+kn}{import} \PY{n}{Pipeline}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{discriminant\PYZus{}analysis} \PY{k+kn}{import} \PY{n}{LinearDiscriminantAnalysis}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{neighbors} \PY{k+kn}{import} \PY{n}{KNeighborsClassifier}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{svm} \PY{k+kn}{import} \PY{n}{SVC}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{neural\PYZus{}network} \PY{k+kn}{import} \PY{n}{MLPClassifier}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{metrics} \PY{k+kn}{import} \PY{n}{accuracy\PYZus{}score}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🚀 Starting Full Benchmark for Subject 1 \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 1. Define Feature Sets \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{n}{feature\PYZus{}sets} \PY{o}{=} \PY{p}{\PYZob{}}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{MAV}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{features\PYZus{}mav}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{VAR}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{features\PYZus{}var}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{WL}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{features\PYZus{}wl}
+\PY{p}{\PYZcb{}}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 2. Define Classifier Pipelines \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{c+c1}{\PYZsh{} We use pipelines to properly scale data for SVM, k\PYZhy{}NN, and MLP}
+\PY{c+c1}{\PYZsh{} LDA does not require scaling.}
+\PY{n}{classifier\PYZus{}pipelines} \PY{o}{=} \PY{p}{\PYZob{}}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{LDA}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+        \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{LinearDiscriminantAnalysis}\PY{p}{(}\PY{p}{)}\PY{p}{)}
+    \PY{p}{]}\PY{p}{)}\PY{p}{,}
+    
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Linear SVM}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+        \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{StandardScaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,}
+        \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{SVC}\PY{p}{(}\PY{n}{kernel}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{linear}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{random\PYZus{}state}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{)}\PY{p}{)}
+    \PY{p}{]}\PY{p}{)}\PY{p}{,}
+    
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{k\PYZhy{}NN (k=5)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+        \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{StandardScaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,}
+        \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{KNeighborsClassifier}\PY{p}{(}\PY{n}{n\PYZus{}neighbors}\PY{o}{=}\PY{l+m+mi}{5}\PY{p}{,} \PY{n}{n\PYZus{}jobs}\PY{o}{=}\PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{p}{)}\PY{p}{)} \PY{c+c1}{\PYZsh{} n\PYZus{}jobs=\PYZhy{}1 uses all CPU cores}
+    \PY{p}{]}\PY{p}{)}\PY{p}{,}
+    
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{RBF SVM}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+        \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{StandardScaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,}
+        \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{SVC}\PY{p}{(}\PY{n}{kernel}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{rbf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{gamma}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{auto}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{random\PYZus{}state}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{)}\PY{p}{)}
+    \PY{p}{]}\PY{p}{)}\PY{p}{,}
+    
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{MLP}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+        \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{StandardScaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,}
+        \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{MLPClassifier}\PY{p}{(}\PY{n}{hidden\PYZus{}layer\PYZus{}sizes}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{100}\PY{p}{,}\PY{p}{)}\PY{p}{,} \PY{n}{max\PYZus{}iter}\PY{o}{=}\PY{l+m+mi}{500}\PY{p}{,}
+                             \PY{n}{activation}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{relu}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{solver}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{adam}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}
+                             \PY{n}{random\PYZus{}state}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{,} \PY{n}{early\PYZus{}stopping}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}\PY{p}{)}
+    \PY{p}{]}\PY{p}{)}
+\PY{p}{\PYZcb{}}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 3. Define Data Split (Same as before) \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{n}{train\PYZus{}reps} \PY{o}{=} \PY{p}{[}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{3}\PY{p}{,} \PY{l+m+mi}{4}\PY{p}{,} \PY{l+m+mi}{5}\PY{p}{,} \PY{l+m+mi}{9}\PY{p}{]}
+\PY{n}{test\PYZus{}reps} \PY{o}{=} \PY{p}{[}\PY{l+m+mi}{2}\PY{p}{,} \PY{l+m+mi}{6}\PY{p}{,} \PY{l+m+mi}{7}\PY{p}{,} \PY{l+m+mi}{8}\PY{p}{,} \PY{l+m+mi}{10}\PY{p}{]}
+\PY{n}{SUBSAMPLE\PYZus{}FACTOR} \PY{o}{=} \PY{l+m+mi}{10}
+
+\PY{n}{results} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 4. Run the Benchmark Loop \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{k}{for} \PY{n}{feat\PYZus{}name}\PY{p}{,} \PY{n}{X\PYZus{}full} \PY{o+ow}{in} \PY{n}{feature\PYZus{}sets}\PY{o}{.}\PY{n}{items}\PY{p}{(}\PY{p}{)}\PY{p}{:}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} Testing Feature Set: }\PY{l+s+si}{\PYZob{}}\PY{n}{feat\PYZus{}name}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    
+    \PY{c+c1}{\PYZsh{} Create the train/test splits for this feature set}
+    \PY{n}{train\PYZus{}mask} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{isin}\PY{p}{(}\PY{n}{repetitions}\PY{p}{,} \PY{n}{train\PYZus{}reps}\PY{p}{)}
+    \PY{n}{test\PYZus{}mask} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{isin}\PY{p}{(}\PY{n}{repetitions}\PY{p}{,} \PY{n}{test\PYZus{}reps}\PY{p}{)}
+    
+    \PY{n}{X\PYZus{}train\PYZus{}full}\PY{p}{,} \PY{n}{y\PYZus{}train\PYZus{}full} \PY{o}{=} \PY{n}{X\PYZus{}full}\PY{p}{[}\PY{n}{train\PYZus{}mask}\PY{p}{]}\PY{p}{,} \PY{n}{labels}\PY{p}{[}\PY{n}{train\PYZus{}mask}\PY{p}{]}
+    \PY{n}{X\PYZus{}test}\PY{p}{,} \PY{n}{y\PYZus{}test} \PY{o}{=} \PY{n}{X\PYZus{}full}\PY{p}{[}\PY{n}{test\PYZus{}mask}\PY{p}{]}\PY{p}{,} \PY{n}{labels}\PY{p}{[}\PY{n}{test\PYZus{}mask}\PY{p}{]}
+    
+    \PY{c+c1}{\PYZsh{} Subsample training data}
+    \PY{n}{X\PYZus{}train} \PY{o}{=} \PY{n}{X\PYZus{}train\PYZus{}full}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{SUBSAMPLE\PYZus{}FACTOR}\PY{p}{]}
+    \PY{n}{y\PYZus{}train} \PY{o}{=} \PY{n}{y\PYZus{}train\PYZus{}full}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{SUBSAMPLE\PYZus{}FACTOR}\PY{p}{]}
+    
+    \PY{k}{for} \PY{n}{clf\PYZus{}name}\PY{p}{,} \PY{n}{pipeline} \PY{o+ow}{in} \PY{n}{classifier\PYZus{}pipelines}\PY{o}{.}\PY{n}{items}\PY{p}{(}\PY{p}{)}\PY{p}{:}
+        
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Training }\PY{l+s+si}{\PYZob{}}\PY{n}{clf\PYZus{}name}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        
+        \PY{c+c1}{\PYZsh{} Train}
+        \PY{n}{start\PYZus{}train} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+        \PY{n}{pipeline}\PY{o}{.}\PY{n}{fit}\PY{p}{(}\PY{n}{X\PYZus{}train}\PY{p}{,} \PY{n}{y\PYZus{}train}\PY{p}{)}
+        \PY{n}{end\PYZus{}train} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+        
+        \PY{c+c1}{\PYZsh{} Predict}
+        \PY{n}{start\PYZus{}pred} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+        \PY{n}{y\PYZus{}pred} \PY{o}{=} \PY{n}{pipeline}\PY{o}{.}\PY{n}{predict}\PY{p}{(}\PY{n}{X\PYZus{}test}\PY{p}{)}
+        \PY{n}{end\PYZus{}pred} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+        
+        \PY{c+c1}{\PYZsh{} Evaluate}
+        \PY{n}{acc} \PY{o}{=} \PY{n}{accuracy\PYZus{}score}\PY{p}{(}\PY{n}{y\PYZus{}test}\PY{p}{,} \PY{n}{y\PYZus{}pred}\PY{p}{)}
+        \PY{n}{train\PYZus{}time} \PY{o}{=} \PY{n}{end\PYZus{}train} \PY{o}{\PYZhy{}} \PY{n}{start\PYZus{}train}
+        \PY{n}{pred\PYZus{}time} \PY{o}{=} \PY{n}{end\PYZus{}pred} \PY{o}{\PYZhy{}} \PY{n}{start\PYZus{}pred}
+        
+        \PY{n}{results}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{p}{\PYZob{}}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Feature}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{feat\PYZus{}name}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Classifier}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{clf\PYZus{}name}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Train Time (s)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{round}\PY{p}{(}\PY{n}{train\PYZus{}time}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pred. Time (s)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{round}\PY{p}{(}\PY{n}{pred\PYZus{}time}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Accuracy (}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{round}\PY{p}{(}\PY{n}{acc} \PY{o}{*} \PY{l+m+mi}{100}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}
+        \PY{p}{\PYZcb{}}\PY{p}{)}
+        
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{    \PYZhy{}\PYZgt{} Done. Acc: }\PY{l+s+si}{\PYZob{}}\PY{n}{acc}\PY{o}{*}\PY{l+m+mi}{100}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZpc{} (Train: }\PY{l+s+si}{\PYZob{}}\PY{n}{train\PYZus{}time}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{s, Pred: }\PY{l+s+si}{\PYZob{}}\PY{n}{pred\PYZus{}time}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{s)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🏆 Benchmark Complete \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 5. Display Results \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{n}{results\PYZus{}df} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}\PY{n}{results}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{n}{results\PYZus{}df}\PY{o}{.}\PY{n}{to\PYZus{}markdown}\PY{p}{(}\PY{n}{index}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+--- 🚀 Starting Full Benchmark for Subject 1 ---
+
+--- Testing Feature Set: MAV ---
+  Training LDA{\ldots}
+    -> Done. Acc: 43.28\% (Train: 0.02s, Pred: 0.05s)
+  Training Linear SVM{\ldots}
+    -> Done. Acc: 57.36\% (Train: 2.22s, Pred: 46.55s)
+  Training k-NN (k=5){\ldots}
+    -> Done. Acc: 68.73\% (Train: 0.03s, Pred: 5.78s)
+  Training RBF SVM{\ldots}
+    -> Done. Acc: 64.53\% (Train: 2.98s, Pred: 64.87s)
+  Training MLP{\ldots}
+    -> Done. Acc: 67.78\% (Train: 7.59s, Pred: 0.22s)
+
+--- Testing Feature Set: VAR ---
+  Training LDA{\ldots}
+    -> Done. Acc: 35.61\% (Train: 0.01s, Pred: 0.03s)
+  Training Linear SVM{\ldots}
+    -> Done. Acc: 41.09\% (Train: 3.44s, Pred: 42.73s)
+  Training k-NN (k=5){\ldots}
+    -> Done. Acc: 46.51\% (Train: 0.01s, Pred: 5.11s)
+  Training RBF SVM{\ldots}
+    -> Done. Acc: 41.27\% (Train: 4.25s, Pred: 68.05s)
+  Training MLP{\ldots}
+    -> Done. Acc: 45.97\% (Train: 3.61s, Pred: 0.22s)
+
+--- Testing Feature Set: WL ---
+  Training LDA{\ldots}
+    -> Done. Acc: 39.91\% (Train: 0.01s, Pred: 0.03s)
+  Training Linear SVM{\ldots}
+    -> Done. Acc: 47.93\% (Train: 3.17s, Pred: 41.63s)
+  Training k-NN (k=5){\ldots}
+    -> Done. Acc: 57.95\% (Train: 0.01s, Pred: 5.75s)
+  Training RBF SVM{\ldots}
+    -> Done. Acc: 56.62\% (Train: 2.95s, Pred: 72.34s)
+  Training MLP{\ldots}
+    -> Done. Acc: 59.31\% (Train: 6.50s, Pred: 0.33s)
+
+--- 🏆 Benchmark Complete ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}, frame=single, framerule=2mm, rulecolor=\color{outerrorbackground}]
+\textcolor{ansi-red}{---------------------------------------------------------------------------}
+\textcolor{ansi-red}{ModuleNotFoundError}                       Traceback (most recent call last)
+File \textcolor{ansi-green}{/usr/local/lib/python3.10/dist-packages/pandas/compat/\_optional.py:132}, in \textcolor{ansi-cyan}{import\_optional\_dependency}\textcolor{ansi-blue}{(name, extra, errors, min\_version)}
+\textcolor{ansi-green-intense}{\textbf{    131}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{try}}:
+\textcolor{ansi-green}{--> 132}     module \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=} \setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{importlib\strut}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{.\strut}}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{import\_module\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{(\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{name\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{)\strut}
+\textcolor{ansi-green-intense}{\textbf{    133}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{except}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{215,95,95}}{\textbf{ImportError}}:
+
+File \textcolor{ansi-green}{/usr/lib/python3.10/importlib/\_\_init\_\_.py:126}, in \textcolor{ansi-cyan}{import\_module}\textcolor{ansi-blue}{(name, package)}
+\textcolor{ansi-green-intense}{\textbf{    125}}         level \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{+}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{1}
+\textcolor{ansi-green}{--> 126} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{return}} \setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{\_bootstrap\strut}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{.\strut}}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{\_gcd\_import\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{(\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{name\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{[\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{level\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{:\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{]\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{,\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{ \strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{package\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{,\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{ \strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{level\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{)\strut}
+
+File \textcolor{ansi-green}{<frozen importlib.\_bootstrap>:1050}, in \textcolor{ansi-cyan}{\_gcd\_import}\textcolor{ansi-blue}{(name, package, level)}
+
+File \textcolor{ansi-green}{<frozen importlib.\_bootstrap>:1027}, in \textcolor{ansi-cyan}{\_find\_and\_load}\textcolor{ansi-blue}{(name, import\_)}
+
+File \textcolor{ansi-green}{<frozen importlib.\_bootstrap>:1004}, in \textcolor{ansi-cyan}{\_find\_and\_load\_unlocked}\textcolor{ansi-blue}{(name, import\_)}
+
+\textcolor{ansi-red}{ModuleNotFoundError}: No module named 'tabulate'
+
+During handling of the above exception, another exception occurred:
+
+\textcolor{ansi-red}{ImportError}                               Traceback (most recent call last)
+Cell \textcolor{ansi-green}{In[11], line 107}
+\textcolor{ansi-green-intense}{\textbf{    105}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{95,135,135}}{\# --- 5. Display Results ---}
+\textcolor{ansi-green-intense}{\textbf{    106}} results\_df \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=} pd\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{.}DataFrame(results)
+\textcolor{ansi-green}{--> 107} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{print}(\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{results\_df\strut}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{.\strut}}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{to\_markdown\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{(\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{index\strut}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{=\strut}}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{\textbf{False}\strut}}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{)\strut})
+
+File \textcolor{ansi-green}{/usr/local/lib/python3.10/dist-packages/pandas/core/frame.py:2836}, in \textcolor{ansi-cyan}{DataFrame.to\_markdown}\textcolor{ansi-blue}{(self, buf, mode, index, storage\_options, **kwargs)}
+\textcolor{ansi-green-intense}{\textbf{   2834}} kwargs\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{.}setdefault(\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{tablefmt}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"}, \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{pipe}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"})
+\textcolor{ansi-green-intense}{\textbf{   2835}} kwargs\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{.}setdefault(\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{showindex}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"}, index)
+\textcolor{ansi-green}{-> 2836} tabulate \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=} \setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{import\_optional\_dependency\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{(\strut}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{"\strut}}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{tabulate\strut}}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{"\strut}}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{)\strut}
+\textcolor{ansi-green-intense}{\textbf{   2837}} result \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=} tabulate\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{.}tabulate(\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{self}, \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{*}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{*}kwargs)
+\textcolor{ansi-green-intense}{\textbf{   2838}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{if}} buf \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,255}}{\textbf{is}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{None}}:
+
+File \textcolor{ansi-green}{/usr/local/lib/python3.10/dist-packages/pandas/compat/\_optional.py:135}, in \textcolor{ansi-cyan}{import\_optional\_dependency}\textcolor{ansi-blue}{(name, extra, errors, min\_version)}
+\textcolor{ansi-green-intense}{\textbf{    133}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{except}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{215,95,95}}{\textbf{ImportError}}:
+\textcolor{ansi-green-intense}{\textbf{    134}}     \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{if}} errors \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{==} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{raise}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"}:
+\textcolor{ansi-green}{--> 135}         \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{raise}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{215,95,95}}{\textbf{ImportError}}(msg)
+\textcolor{ansi-green-intense}{\textbf{    136}}     \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{return}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{None}}
+\textcolor{ansi-green-intense}{\textbf{    138}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{95,135,135}}{\# Handle submodules: if we have submodule, grab parent module from sys.modules}
+
+\textcolor{ansi-red}{ImportError}: Missing optional dependency 'tabulate'.  Use pip or conda to install tabulate.
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{12}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{o}{!}pip\PY{+w}{ }install\PY{+w}{ }tabulate
+\PY{k+kn}{import} \PY{n+nn}{pandas} \PY{k}{as} \PY{n+nn}{pd}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🏆 Benchmark Complete \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} \PYZsq{}results\PYZsq{} is still in memory from the last cell}
+\PY{c+c1}{\PYZsh{} We just need to create the DataFrame and print it again}
+\PY{n}{results\PYZus{}df} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}\PY{n}{results}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{n}{results\PYZus{}df}\PY{o}{.}\PY{n}{to\PYZus{}markdown}\PY{p}{(}\PY{n}{index}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Defaulting to user installation because normal site-packages is not writeable
+Collecting tabulate
+  Downloading tabulate-0.9.0-py3-none-any.whl.metadata (34 kB)
+Downloading tabulate-0.9.0-py3-none-any.whl (35 kB)
+Installing collected packages: tabulate
+Successfully installed tabulate-0.9.0
+--- 🏆 Benchmark Complete ---
+| Feature   | Classifier   |   Train Time (s) |   Pred. Time (s) |   Accuracy
+(\%) |
+|:----------|:-------------|-----------------:|-----------------:|--------------
+-:|
+| MAV       | LDA          |             0.02 |             0.05 |
+43.28 |
+| MAV       | Linear SVM   |             2.22 |            46.55 |
+57.36 |
+| MAV       | k-NN (k=5)   |             0.03 |             5.78 |
+68.73 |
+| MAV       | RBF SVM      |             2.98 |            64.87 |
+64.53 |
+| MAV       | MLP          |             7.59 |             0.22 |
+67.78 |
+| VAR       | LDA          |             0.01 |             0.03 |
+35.61 |
+| VAR       | Linear SVM   |             3.44 |            42.73 |
+41.09 |
+| VAR       | k-NN (k=5)   |             0.01 |             5.11 |
+46.51 |
+| VAR       | RBF SVM      |             4.25 |            68.05 |
+41.27 |
+| VAR       | MLP          |             3.61 |             0.22 |
+45.97 |
+| WL        | LDA          |             0.01 |             0.03 |
+39.91 |
+| WL        | Linear SVM   |             3.17 |            41.63 |
+47.93 |
+| WL        | k-NN (k=5)   |             0.01 |             5.75 |
+57.95 |
+| WL        | RBF SVM      |             2.95 |            72.34 |
+56.62 |
+| WL        | MLP          |             6.5  |             0.33 |
+59.31 |
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{13}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{o}{!}pip\PY{+w}{ }install\PY{+w}{ }PyWavelets
+\PY{k+kn}{import} \PY{n+nn}{pywt}
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} Defining Complex Feature Extractors \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 1. sEMG Histogram (HIST) \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{c+c1}{\PYZsh{} 2015 Paper Spec: \PYZdq{}10 bins, log. scale\PYZdq{} }
+\PY{c+c1}{\PYZsh{} We will use a fixed range for the histogram, as the data is}
+\PY{c+c1}{\PYZsh{} already filtered. A common approach is \PYZhy{}1 to 1 after scaling,}
+\PY{c+c1}{\PYZsh{} but we will just use the data\PYZsq{}s own min/max for simplicity.}
+\PY{c+c1}{\PYZsh{} A log\PYZhy{}scale histogram is complex; we\PYZsq{}ll use a standard 10\PYZhy{}bin histogram.}
+\PY{c+c1}{\PYZsh{} A simpler, more common HIST implementation:}
+\PY{c+c1}{\PYZsh{} We will use 10 bins per channel.}
+\PY{k}{def} \PY{n+nf}{extract\PYZus{}hist\PYZus{}features}\PY{p}{(}\PY{n}{windows}\PY{p}{)}\PY{p}{:}
+\PY{+w}{    }\PY{l+s+sd}{\PYZdq{}\PYZdq{}\PYZdq{}}
+\PY{l+s+sd}{    Extracts histogram features.}
+\PY{l+s+sd}{    Calculates a 10\PYZhy{}bin histogram for each channel in each window.}
+\PY{l+s+sd}{    }
+\PY{l+s+sd}{    Input: (n\PYZus{}windows, n\PYZus{}channels, n\PYZus{}samples) e.g., (471444, 10, 40)}
+\PY{l+s+sd}{    Output: (n\PYZus{}windows, n\PYZus{}channels * 10) e.g., (471444, 100)}
+\PY{l+s+sd}{    \PYZdq{}\PYZdq{}\PYZdq{}}
+    \PY{n}{n\PYZus{}windows}\PY{p}{,} \PY{n}{n\PYZus{}channels}\PY{p}{,} \PY{n}{n\PYZus{}samples} \PY{o}{=} \PY{n}{windows}\PY{o}{.}\PY{n}{shape}
+    \PY{n}{n\PYZus{}bins} \PY{o}{=} \PY{l+m+mi}{10}
+    
+    \PY{c+c1}{\PYZsh{} Define a fixed range for histograms. Let\PYZsq{}s find a reasonable}
+    \PY{c+c1}{\PYZsh{} range from the filtered data (e.g., \PYZhy{}0.1 to 0.1)}
+    \PY{c+c1}{\PYZsh{} This is a simplification; a production model would use a robust range.}
+    \PY{n}{hist\PYZus{}range} \PY{o}{=} \PY{p}{(}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.1}\PY{p}{,} \PY{l+m+mf}{0.1}\PY{p}{)}
+    
+    \PY{c+c1}{\PYZsh{} Prepare an empty array for the features}
+    \PY{n}{features\PYZus{}hist} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{empty}\PY{p}{(}\PY{p}{(}\PY{n}{n\PYZus{}windows}\PY{p}{,} \PY{n}{n\PYZus{}channels} \PY{o}{*} \PY{n}{n\PYZus{}bins}\PY{p}{)}\PY{p}{)}
+    
+    \PY{c+c1}{\PYZsh{} Iterate over each window}
+    \PY{k}{for} \PY{n}{i} \PY{o+ow}{in} \PY{n+nb}{range}\PY{p}{(}\PY{n}{n\PYZus{}windows}\PY{p}{)}\PY{p}{:}
+        \PY{n}{window} \PY{o}{=} \PY{n}{windows}\PY{p}{[}\PY{n}{i}\PY{p}{]} \PY{c+c1}{\PYZsh{} Shape (10, 40)}
+        
+        \PY{c+c1}{\PYZsh{} Calculate histogram for each channel}
+        \PY{n}{hists\PYZus{}for\PYZus{}this\PYZus{}window} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+        \PY{k}{for} \PY{n}{j} \PY{o+ow}{in} \PY{n+nb}{range}\PY{p}{(}\PY{n}{n\PYZus{}channels}\PY{p}{)}\PY{p}{:}
+            \PY{n}{channel\PYZus{}data} \PY{o}{=} \PY{n}{window}\PY{p}{[}\PY{n}{j}\PY{p}{,} \PY{p}{:}\PY{p}{]}
+            \PY{c+c1}{\PYZsh{} np.histogram returns the counts (hist) and the bin edges}
+            \PY{n}{hist}\PY{p}{,} \PY{n}{\PYZus{}} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{histogram}\PY{p}{(}\PY{n}{channel\PYZus{}data}\PY{p}{,} \PY{n}{bins}\PY{o}{=}\PY{n}{n\PYZus{}bins}\PY{p}{,} \PY{n+nb}{range}\PY{o}{=}\PY{n}{hist\PYZus{}range}\PY{p}{)}
+            \PY{n}{hists\PYZus{}for\PYZus{}this\PYZus{}window}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{hist}\PY{p}{)}
+            
+        \PY{c+c1}{\PYZsh{} Flatten the (10, 10) histogram array into (100,)}
+        \PY{n}{features\PYZus{}hist}\PY{p}{[}\PY{n}{i}\PY{p}{]} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{n}{hists\PYZus{}for\PYZus{}this\PYZus{}window}\PY{p}{)}\PY{o}{.}\PY{n}{flatten}\PY{p}{(}\PY{p}{)}
+        
+    \PY{k}{return} \PY{n}{features\PYZus{}hist}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 2. marginal Discrete Wavelet Transform (mDWT) \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{c+c1}{\PYZsh{} 2015 Paper Spec: \PYZdq{}sym4 wavelet, 3 levels\PYZdq{} }
+\PY{k}{def} \PY{n+nf}{extract\PYZus{}mdwt\PYZus{}features}\PY{p}{(}\PY{n}{windows}\PY{p}{)}\PY{p}{:}
+\PY{+w}{    }\PY{l+s+sd}{\PYZdq{}\PYZdq{}\PYZdq{}}
+\PY{l+s+sd}{    Extracts marginal Discrete Wavelet Transform (mDWT) features.}
+\PY{l+s+sd}{    Decomposes each channel to 3 levels using \PYZsq{}sym4\PYZsq{} wavelet.}
+\PY{l+s+sd}{    The \PYZdq{}marginals\PYZdq{} are the concatenation of the resulting}
+\PY{l+s+sd}{    coefficients at each level.}
+\PY{l+s+sd}{    }
+\PY{l+s+sd}{    Input: (n\PYZus{}windows, n\PYZus{}channels, n\PYZus{}samples) e.g., (471444, 10, 40)}
+\PY{l+s+sd}{    Output: (n\PYZus{}windows, n\PYZus{}channels * n\PYZus{}coeffs)}
+\PY{l+s+sd}{    \PYZdq{}\PYZdq{}\PYZdq{}}
+    \PY{n}{wavelet} \PY{o}{=} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{sym4}\PY{l+s+s1}{\PYZsq{}}
+    \PY{n}{level} \PY{o}{=} \PY{l+m+mi}{3}
+    
+    \PY{n}{n\PYZus{}windows}\PY{p}{,} \PY{n}{n\PYZus{}channels}\PY{p}{,} \PY{n}{n\PYZus{}samples} \PY{o}{=} \PY{n}{windows}\PY{o}{.}\PY{n}{shape}
+    
+    \PY{c+c1}{\PYZsh{} Calculate coefficient length}
+    \PY{c+c1}{\PYZsh{} This is a bit tricky, we do a dummy run to find the length}
+    \PY{n}{dummy\PYZus{}coeffs} \PY{o}{=} \PY{n}{pywt}\PY{o}{.}\PY{n}{wavedec}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{random}\PY{o}{.}\PY{n}{rand}\PY{p}{(}\PY{n}{n\PYZus{}samples}\PY{p}{)}\PY{p}{,} \PY{n}{wavelet}\PY{p}{,} \PY{n}{level}\PY{o}{=}\PY{n}{level}\PY{p}{)}
+    \PY{n}{coeff\PYZus{}length} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{sum}\PY{p}{(}\PY{p}{[}\PY{n+nb}{len}\PY{p}{(}\PY{n}{c}\PY{p}{)} \PY{k}{for} \PY{n}{c} \PY{o+ow}{in} \PY{n}{dummy\PYZus{}coeffs}\PY{p}{]}\PY{p}{)}
+    
+    \PY{n}{features\PYZus{}mdwt} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{empty}\PY{p}{(}\PY{p}{(}\PY{n}{n\PYZus{}windows}\PY{p}{,} \PY{n}{n\PYZus{}channels} \PY{o}{*} \PY{n}{coeff\PYZus{}length}\PY{p}{)}\PY{p}{)}
+    
+    \PY{k}{for} \PY{n}{i} \PY{o+ow}{in} \PY{n+nb}{range}\PY{p}{(}\PY{n}{n\PYZus{}windows}\PY{p}{)}\PY{p}{:}
+        \PY{n}{window} \PY{o}{=} \PY{n}{windows}\PY{p}{[}\PY{n}{i}\PY{p}{]} \PY{c+c1}{\PYZsh{} Shape (10, 40)}
+        
+        \PY{n}{coeffs\PYZus{}for\PYZus{}this\PYZus{}window} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+        \PY{k}{for} \PY{n}{j} \PY{o+ow}{in} \PY{n+nb}{range}\PY{p}{(}\PY{n}{n\PYZus{}channels}\PY{p}{)}\PY{p}{:}
+            \PY{n}{channel\PYZus{}data} \PY{o}{=} \PY{n}{window}\PY{p}{[}\PY{n}{j}\PY{p}{,} \PY{p}{:}\PY{p}{]}
+            
+            \PY{c+c1}{\PYZsh{} Decompose the signal}
+            \PY{n}{coeffs} \PY{o}{=} \PY{n}{pywt}\PY{o}{.}\PY{n}{wavedec}\PY{p}{(}\PY{n}{channel\PYZus{}data}\PY{p}{,} \PY{n}{wavelet}\PY{p}{,} \PY{n}{level}\PY{o}{=}\PY{n}{level}\PY{p}{)}
+            
+            \PY{c+c1}{\PYZsh{} Concatenate all coefficient arrays into one long vector}
+            \PY{n}{coeffs\PYZus{}flat} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{concatenate}\PY{p}{(}\PY{n}{coeffs}\PY{p}{)}
+            \PY{n}{coeffs\PYZus{}for\PYZus{}this\PYZus{}window}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{coeffs\PYZus{}flat}\PY{p}{)}
+            
+        \PY{n}{features\PYZus{}mdwt}\PY{p}{[}\PY{n}{i}\PY{p}{]} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{n}{coeffs\PYZus{}for\PYZus{}this\PYZus{}window}\PY{p}{)}\PY{o}{.}\PY{n}{flatten}\PY{p}{(}\PY{p}{)}
+        
+    \PY{k}{return} \PY{n}{features\PYZus{}mdwt}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ [SUCCESS] Complex feature extractor functions defined.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Run the next cell to extract the new features.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Defaulting to user installation because normal site-packages is not writeable
+Collecting PyWavelets
+  Downloading pywavelets-1.8.0-cp310-cp310-
+manylinux\_2\_17\_x86\_64.manylinux2014\_x86\_64.whl.metadata (9.0 kB)
+Requirement already satisfied: numpy<3,>=1.23 in /usr/local/lib/python3.10/dist-
+packages (from PyWavelets) (1.26.1)
+Downloading
+pywavelets-1.8.0-cp310-cp310-manylinux\_2\_17\_x86\_64.manylinux2014\_x86\_64.whl (4.5
+MB)
+   \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{114,156,31}}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━}
+\textcolor{ansi-green}{4.5/4.5 MB} \textcolor{ansi-red}{1.8 MB/s}  \textcolor{ansi-yellow}{0:00:02}1.8 MB/s eta
+\textcolor{ansi-cyan}{0:00:01}:01
+Installing collected packages: PyWavelets
+Successfully installed PyWavelets-1.8.0
+--- Defining Complex Feature Extractors ---
+✅ [SUCCESS] Complex feature extractor functions defined.
+Run the next cell to extract the new features.
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{14}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{time}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🔬 Extracting HIST and mDWT Features \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{This may take several minutes, especially mDWT...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} HIST \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{n}{start} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Extracting HIST...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{features\PYZus{}hist} \PY{o}{=} \PY{n}{extract\PYZus{}hist\PYZus{}features}\PY{p}{(}\PY{n}{windows\PYZus{}emg}\PY{p}{)}
+\PY{n}{end} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  \PYZhy{}\PYZgt{} Done in }\PY{l+s+si}{\PYZob{}}\PY{n}{end}\PY{o}{\PYZhy{}}\PY{n}{start}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{s. Shape: }\PY{l+s+si}{\PYZob{}}\PY{n}{features\PYZus{}hist}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} mDWT \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{n}{start} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Extracting mDWT...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{features\PYZus{}mdwt} \PY{o}{=} \PY{n}{extract\PYZus{}mdwt\PYZus{}features}\PY{p}{(}\PY{n}{windows\PYZus{}emg}\PY{p}{)}
+\PY{n}{end} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  \PYZhy{}\PYZgt{} Done in }\PY{l+s+si}{\PYZob{}}\PY{n}{end}\PY{o}{\PYZhy{}}\PY{n}{start}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{s. Shape: }\PY{l+s+si}{\PYZob{}}\PY{n}{features\PYZus{}mdwt}\PY{o}{.}\PY{n}{shape}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{✅ [SUCCESS] All 5 feature sets are now ready.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+--- 🔬 Extracting HIST and mDWT Features ---
+This may take several minutes, especially mDWT{\ldots}
+Extracting HIST{\ldots}
+  -> Done in 191.49s. Shape: (471444, 100)
+Extracting mDWT{\ldots}
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+/home/arj010/.local/lib/python3.10/site-packages/pywt/\_multilevel.py:43:
+UserWarning: Level value of 3 is too high: all coefficients will experience
+boundary effects.
+  warnings.warn(
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  -> Done in 97.31s. Shape: (471444, 600)
+
+✅ [SUCCESS] All 5 feature sets are now ready.
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{15}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{time}
+\PY{k+kn}{import} \PY{n+nn}{pandas} \PY{k}{as} \PY{n+nn}{pd}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{preprocessing} \PY{k+kn}{import} \PY{n}{StandardScaler}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{pipeline} \PY{k+kn}{import} \PY{n}{Pipeline}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{discriminant\PYZus{}analysis} \PY{k+kn}{import} \PY{n}{LinearDiscriminantAnalysis}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{neighbors} \PY{k+kn}{import} \PY{n}{KNeighborsClassifier}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{svm} \PY{k+kn}{import} \PY{n}{SVC}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{neural\PYZus{}network} \PY{k+kn}{import} \PY{n}{MLPClassifier}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{metrics} \PY{k+kn}{import} \PY{n}{accuracy\PYZus{}score}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🚀 Starting Full 5x5 Benchmark (Subject 1) \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{This will be MUCH slower than the last run due to high\PYZhy{}dimensional features.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 1. Define Feature Sets \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{n}{feature\PYZus{}sets} \PY{o}{=} \PY{p}{\PYZob{}}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{MAV (10)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{features\PYZus{}mav}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{VAR (10)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{features\PYZus{}var}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{WL (10)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{features\PYZus{}wl}\PY{p}{,}
+    \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{HIST (}\PY{l+s+si}{\PYZob{}}\PY{n}{features\PYZus{}hist}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{features\PYZus{}hist}\PY{p}{,}
+    \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mDWT (}\PY{l+s+si}{\PYZob{}}\PY{n}{features\PYZus{}mdwt}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{features\PYZus{}mdwt}
+\PY{p}{\PYZcb{}}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 2. Define Classifier Pipelines \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{n}{classifier\PYZus{}pipelines} \PY{o}{=} \PY{p}{\PYZob{}}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{LDA}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{LinearDiscriminantAnalysis}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{]}\PY{p}{)}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Linear SVM}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{StandardScaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,} \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{SVC}\PY{p}{(}\PY{n}{kernel}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{linear}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{random\PYZus{}state}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{)}\PY{p}{)}\PY{p}{]}\PY{p}{)}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{k\PYZhy{}NN (k=5)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{StandardScaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,} \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{KNeighborsClassifier}\PY{p}{(}\PY{n}{n\PYZus{}neighbors}\PY{o}{=}\PY{l+m+mi}{5}\PY{p}{,} \PY{n}{n\PYZus{}jobs}\PY{o}{=}\PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{p}{)}\PY{p}{)}\PY{p}{]}\PY{p}{)}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{RBF SVM}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{StandardScaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,} \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{SVC}\PY{p}{(}\PY{n}{kernel}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{rbf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{gamma}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{auto}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{random\PYZus{}state}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{)}\PY{p}{)}\PY{p}{]}\PY{p}{)}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{MLP}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{StandardScaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,} \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{MLPClassifier}\PY{p}{(}\PY{n}{hidden\PYZus{}layer\PYZus{}sizes}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{100}\PY{p}{,}\PY{p}{)}\PY{p}{,} \PY{n}{max\PYZus{}iter}\PY{o}{=}\PY{l+m+mi}{500}\PY{p}{,} \PY{n}{random\PYZus{}state}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{,} \PY{n}{early\PYZus{}stopping}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}\PY{p}{)}\PY{p}{]}\PY{p}{)}
+\PY{p}{\PYZcb{}}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 3. Define Data Split (Same as before) \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{n}{train\PYZus{}reps} \PY{o}{=} \PY{p}{[}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{3}\PY{p}{,} \PY{l+m+mi}{4}\PY{p}{,} \PY{l+m+mi}{5}\PY{p}{,} \PY{l+m+mi}{9}\PY{p}{]}
+\PY{n}{test\PYZus{}reps} \PY{o}{=} \PY{p}{[}\PY{l+m+mi}{2}\PY{p}{,} \PY{l+m+mi}{6}\PY{p}{,} \PY{l+m+mi}{7}\PY{p}{,} \PY{l+m+mi}{8}\PY{p}{,} \PY{l+m+mi}{10}\PY{p}{]}
+\PY{n}{SUBSAMPLE\PYZus{}FACTOR} \PY{o}{=} \PY{l+m+mi}{10}
+\PY{n}{results} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 4. Run the Benchmark Loop \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{k}{for} \PY{n}{feat\PYZus{}name}\PY{p}{,} \PY{n}{X\PYZus{}full} \PY{o+ow}{in} \PY{n}{feature\PYZus{}sets}\PY{o}{.}\PY{n}{items}\PY{p}{(}\PY{p}{)}\PY{p}{:}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} Testing Feature Set: }\PY{l+s+si}{\PYZob{}}\PY{n}{feat\PYZus{}name}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    
+    \PY{n}{train\PYZus{}mask} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{isin}\PY{p}{(}\PY{n}{repetitions}\PY{p}{,} \PY{n}{train\PYZus{}reps}\PY{p}{)}
+    \PY{n}{test\PYZus{}mask} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{isin}\PY{p}{(}\PY{n}{repetitions}\PY{p}{,} \PY{n}{test\PYZus{}reps}\PY{p}{)}
+    
+    \PY{n}{X\PYZus{}train\PYZus{}full}\PY{p}{,} \PY{n}{y\PYZus{}train\PYZus{}full} \PY{o}{=} \PY{n}{X\PYZus{}full}\PY{p}{[}\PY{n}{train\PYZus{}mask}\PY{p}{]}\PY{p}{,} \PY{n}{labels}\PY{p}{[}\PY{n}{train\PYZus{}mask}\PY{p}{]}
+    \PY{n}{X\PYZus{}test}\PY{p}{,} \PY{n}{y\PYZus{}test} \PY{o}{=} \PY{n}{X\PYZus{}full}\PY{p}{[}\PY{n}{test\PYZus{}mask}\PY{p}{]}\PY{p}{,} \PY{n}{labels}\PY{p}{[}\PY{n}{test\PYZus{}mask}\PY{p}{]}
+    
+    \PY{n}{X\PYZus{}train} \PY{o}{=} \PY{n}{X\PYZus{}train\PYZus{}full}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{SUBSAMPLE\PYZus{}FACTOR}\PY{p}{]}
+    \PY{n}{y\PYZus{}train} \PY{o}{=} \PY{n}{y\PYZus{}train\PYZus{}full}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{SUBSAMPLE\PYZus{}FACTOR}\PY{p}{]}
+    
+    \PY{k}{for} \PY{n}{clf\PYZus{}name}\PY{p}{,} \PY{n}{pipeline} \PY{o+ow}{in} \PY{n}{classifier\PYZus{}pipelines}\PY{o}{.}\PY{n}{items}\PY{p}{(}\PY{p}{)}\PY{p}{:}
+        
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Training }\PY{l+s+si}{\PYZob{}}\PY{n}{clf\PYZus{}name}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ (Features: }\PY{l+s+si}{\PYZob{}}\PY{n}{X\PYZus{}train}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        
+        \PY{c+c1}{\PYZsh{} Train}
+        \PY{n}{start\PYZus{}train} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+        \PY{n}{pipeline}\PY{o}{.}\PY{n}{fit}\PY{p}{(}\PY{n}{X\PYZus{}train}\PY{p}{,} \PY{n}{y\PYZus{}train}\PY{p}{)}
+        \PY{n}{end\PYZus{}train} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+        
+        \PY{c+c1}{\PYZsh{} Predict}
+        \PY{n}{start\PYZus{}pred} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+        \PY{n}{y\PYZus{}pred} \PY{o}{=} \PY{n}{pipeline}\PY{o}{.}\PY{n}{predict}\PY{p}{(}\PY{n}{X\PYZus{}test}\PY{p}{)}
+        \PY{n}{end\PYZus{}pred} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+        
+        \PY{c+c1}{\PYZsh{} Evaluate}
+        \PY{n}{acc} \PY{o}{=} \PY{n}{accuracy\PYZus{}score}\PY{p}{(}\PY{n}{y\PYZus{}test}\PY{p}{,} \PY{n}{y\PYZus{}pred}\PY{p}{)}
+        \PY{n}{train\PYZus{}time} \PY{o}{=} \PY{n}{end\PYZus{}train} \PY{o}{\PYZhy{}} \PY{n}{start\PYZus{}train}
+        \PY{n}{pred\PYZus{}time} \PY{o}{=} \PY{n}{end\PYZus{}pred} \PY{o}{\PYZhy{}} \PY{n}{start\PYZus{}pred}
+        
+        \PY{n}{results}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{p}{\PYZob{}}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Feature}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{feat\PYZus{}name}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Classifier}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{clf\PYZus{}name}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Train Time (s)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{round}\PY{p}{(}\PY{n}{train\PYZus{}time}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pred. Time (s)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{round}\PY{p}{(}\PY{n}{pred\PYZus{}time}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Accuracy (}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{round}\PY{p}{(}\PY{n}{acc} \PY{o}{*} \PY{l+m+mi}{100}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}
+        \PY{p}{\PYZcb{}}\PY{p}{)}
+        
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{    \PYZhy{}\PYZgt{} Done. Acc: }\PY{l+s+si}{\PYZob{}}\PY{n}{acc}\PY{o}{*}\PY{l+m+mi}{100}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZpc{} (Train: }\PY{l+s+si}{\PYZob{}}\PY{n}{train\PYZus{}time}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{s, Pred: }\PY{l+s+si}{\PYZob{}}\PY{n}{pred\PYZus{}time}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{s)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🏆 Benchmark Complete \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 5. Display Results \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{n}{results\PYZus{}df\PYZus{}complex} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}\PY{n}{results}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{n}{results\PYZus{}df\PYZus{}complex}\PY{o}{.}\PY{n}{to\PYZus{}markdown}\PY{p}{(}\PY{n}{index}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+--- 🚀 Starting Full 5x5 Benchmark (Subject 1) ---
+This will be MUCH slower than the last run due to high-dimensional features.
+
+--- Testing Feature Set: MAV (10) ---
+  Training LDA (Features: 10){\ldots}
+    -> Done. Acc: 43.28\% (Train: 0.03s, Pred: 0.06s)
+  Training Linear SVM (Features: 10){\ldots}
+    -> Done. Acc: 57.36\% (Train: 2.21s, Pred: 45.66s)
+  Training k-NN (k=5) (Features: 10){\ldots}
+    -> Done. Acc: 68.73\% (Train: 0.03s, Pred: 5.98s)
+  Training RBF SVM (Features: 10){\ldots}
+    -> Done. Acc: 64.53\% (Train: 5.23s, Pred: 77.83s)
+  Training MLP (Features: 10){\ldots}
+    -> Done. Acc: 67.78\% (Train: 7.72s, Pred: 0.33s)
+
+--- Testing Feature Set: VAR (10) ---
+  Training LDA (Features: 10){\ldots}
+    -> Done. Acc: 35.61\% (Train: 0.01s, Pred: 0.04s)
+  Training Linear SVM (Features: 10){\ldots}
+    -> Done. Acc: 41.09\% (Train: 3.74s, Pred: 44.09s)
+  Training k-NN (k=5) (Features: 10){\ldots}
+    -> Done. Acc: 46.51\% (Train: 0.01s, Pred: 6.82s)
+  Training RBF SVM (Features: 10){\ldots}
+    -> Done. Acc: 41.27\% (Train: 4.58s, Pred: 75.58s)
+  Training MLP (Features: 10){\ldots}
+    -> Done. Acc: 45.97\% (Train: 3.59s, Pred: 0.30s)
+
+--- Testing Feature Set: WL (10) ---
+  Training LDA (Features: 10){\ldots}
+    -> Done. Acc: 39.91\% (Train: 0.01s, Pred: 0.06s)
+  Training Linear SVM (Features: 10){\ldots}
+    -> Done. Acc: 47.93\% (Train: 3.12s, Pred: 41.23s)
+  Training k-NN (k=5) (Features: 10){\ldots}
+    -> Done. Acc: 57.95\% (Train: 0.01s, Pred: 5.79s)
+  Training RBF SVM (Features: 10){\ldots}
+    -> Done. Acc: 56.62\% (Train: 2.94s, Pred: 64.70s)
+  Training MLP (Features: 10){\ldots}
+    -> Done. Acc: 59.31\% (Train: 6.21s, Pred: 0.33s)
+
+--- Testing Feature Set: HIST (100) ---
+  Training LDA (Features: 100){\ldots}
+    -> Done. Acc: 47.35\% (Train: 0.33s, Pred: 0.07s)
+  Training Linear SVM (Features: 100){\ldots}
+    -> Done. Acc: 50.71\% (Train: 16.65s, Pred: 131.34s)
+  Training k-NN (k=5) (Features: 100){\ldots}
+    -> Done. Acc: 49.24\% (Train: 0.03s, Pred: 71.48s)
+  Training RBF SVM (Features: 100){\ldots}
+    -> Done. Acc: 54.81\% (Train: 12.40s, Pred: 224.97s)
+  Training MLP (Features: 100){\ldots}
+    -> Done. Acc: 53.59\% (Train: 8.28s, Pred: 0.52s)
+
+--- Testing Feature Set: mDWT (600) ---
+  Training LDA (Features: 600){\ldots}
+    -> Done. Acc: 43.79\% (Train: 14.86s, Pred: 0.25s)
+  Training Linear SVM (Features: 600){\ldots}
+    -> Done. Acc: 54.60\% (Train: 195.98s, Pred: 870.92s)
+  Training k-NN (k=5) (Features: 600){\ldots}
+    -> Done. Acc: 42.36\% (Train: 0.12s, Pred: 628.73s)
+  Training RBF SVM (Features: 600){\ldots}
+    -> Done. Acc: 52.71\% (Train: 151.87s, Pred: 1241.82s)
+  Training MLP (Features: 600){\ldots}
+    -> Done. Acc: 59.51\% (Train: 6.06s, Pred: 1.48s)
+
+--- 🏆 Benchmark Complete ---
+| Feature    | Classifier   |   Train Time (s) |   Pred. Time (s) |   Accuracy
+(\%) |
+|:-----------|:-------------|-----------------:|-----------------:|-------------
+--:|
+| MAV (10)   | LDA          |             0.03 |             0.06 |
+43.28 |
+| MAV (10)   | Linear SVM   |             2.21 |            45.66 |
+57.36 |
+| MAV (10)   | k-NN (k=5)   |             0.03 |             5.98 |
+68.73 |
+| MAV (10)   | RBF SVM      |             5.23 |            77.83 |
+64.53 |
+| MAV (10)   | MLP          |             7.72 |             0.33 |
+67.78 |
+| VAR (10)   | LDA          |             0.01 |             0.04 |
+35.61 |
+| VAR (10)   | Linear SVM   |             3.74 |            44.09 |
+41.09 |
+| VAR (10)   | k-NN (k=5)   |             0.01 |             6.82 |
+46.51 |
+| VAR (10)   | RBF SVM      |             4.58 |            75.58 |
+41.27 |
+| VAR (10)   | MLP          |             3.59 |             0.3  |
+45.97 |
+| WL (10)    | LDA          |             0.01 |             0.06 |
+39.91 |
+| WL (10)    | Linear SVM   |             3.12 |            41.23 |
+47.93 |
+| WL (10)    | k-NN (k=5)   |             0.01 |             5.79 |
+57.95 |
+| WL (10)    | RBF SVM      |             2.94 |            64.7  |
+56.62 |
+| WL (10)    | MLP          |             6.21 |             0.33 |
+59.31 |
+| HIST (100) | LDA          |             0.33 |             0.07 |
+47.35 |
+| HIST (100) | Linear SVM   |            16.65 |           131.34 |
+50.71 |
+| HIST (100) | k-NN (k=5)   |             0.03 |            71.48 |
+49.24 |
+| HIST (100) | RBF SVM      |            12.4  |           224.97 |
+54.81 |
+| HIST (100) | MLP          |             8.28 |             0.52 |
+53.59 |
+| mDWT (600) | LDA          |            14.86 |             0.25 |
+43.79 |
+| mDWT (600) | Linear SVM   |           195.98 |           870.92 |
+54.6  |
+| mDWT (600) | k-NN (k=5)   |             0.12 |           628.73 |
+42.36 |
+| mDWT (600) | RBF SVM      |           151.87 |          1241.82 |
+52.71 |
+| mDWT (600) | MLP          |             6.06 |             1.48 |
+59.51 |
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{ }{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{scipy}\PY{n+nn}{.}\PY{n+nn}{io}
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+\PY{k+kn}{import} \PY{n+nn}{pandas} \PY{k}{as} \PY{n+nn}{pd}
+\PY{k+kn}{import} \PY{n+nn}{time}
+\PY{k+kn}{from} \PY{n+nn}{pathlib} \PY{k+kn}{import} \PY{n}{Path}
+\PY{k+kn}{from} \PY{n+nn}{scipy}\PY{n+nn}{.}\PY{n+nn}{signal} \PY{k+kn}{import} \PY{n}{butter}\PY{p}{,} \PY{n}{sosfiltfilt}
+\PY{k+kn}{from} \PY{n+nn}{numpy}\PY{n+nn}{.}\PY{n+nn}{lib}\PY{n+nn}{.}\PY{n+nn}{stride\PYZus{}tricks} \PY{k+kn}{import} \PY{n}{sliding\PYZus{}window\PYZus{}view}
+
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{preprocessing} \PY{k+kn}{import} \PY{n}{StandardScaler}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{pipeline} \PY{k+kn}{import} \PY{n}{Pipeline}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{discriminant\PYZus{}analysis} \PY{k+kn}{import} \PY{n}{LinearDiscriminantAnalysis}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{neighbors} \PY{k+kn}{import} \PY{n}{KNeighborsClassifier}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{svm} \PY{k+kn}{import} \PY{n}{SVC}\PY{p}{,} \PY{n}{LinearSVC}  \PY{c+c1}{\PYZsh{} \PYZlt{}\PYZhy{}\PYZhy{} ADDED LinearSVC}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{neural\PYZus{}network} \PY{k+kn}{import} \PY{n}{MLPClassifier}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{metrics} \PY{k+kn}{import} \PY{n}{accuracy\PYZus{}score}
+
+\PY{c+c1}{\PYZsh{} Install tabulate if needed}
+\PY{k}{try}\PY{p}{:}
+    \PY{k+kn}{import} \PY{n+nn}{tabulate}
+\PY{k}{except} \PY{n+ne}{ImportError}\PY{p}{:}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Installing }\PY{l+s+s2}{\PYZsq{}}\PY{l+s+s2}{tabulate}\PY{l+s+s2}{\PYZsq{}}\PY{l+s+s2}{ for final results table...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{o}{!}pip\PY{+w}{ }install\PY{+w}{ }tabulate
+    
+\PY{c+c1}{\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}}
+\PY{c+c1}{\PYZsh{} STEP 1: DEFINE THE BENCHMARK FUNCTION}
+\PY{c+c1}{\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}}
+\PY{k}{def} \PY{n+nf}{run\PYZus{}full\PYZus{}benchmark}\PY{p}{(}\PY{n}{subject\PYZus{}id}\PY{p}{)}\PY{p}{:}
+\PY{+w}{    }\PY{l+s+sd}{\PYZdq{}\PYZdq{}\PYZdq{}}
+\PY{l+s+sd}{    Runs the entire processing and benchmarking pipeline}
+\PY{l+s+sd}{    for a single subject.}
+\PY{l+s+sd}{    \PYZdq{}\PYZdq{}\PYZdq{}}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} Processing Subject: }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    
+    \PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 1. Load Data \PYZhy{}\PYZhy{}\PYZhy{}}
+    \PY{n}{home\PYZus{}dir} \PY{o}{=} \PY{n}{Path}\PY{o}{.}\PY{n}{home}\PY{p}{(}\PY{p}{)}
+    \PY{n}{subject\PYZus{}dir} \PY{o}{=} \PY{n}{home\PYZus{}dir} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Documents}\PY{l+s+s2}{\PYZdq{}} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mini}\PY{l+s+s2}{\PYZdq{}} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{dataset}\PY{l+s+s2}{\PYZdq{}} \PY{o}{/} \PY{n}{subject\PYZus{}id}
+    \PY{n}{subject\PYZus{}upper} \PY{o}{=} \PY{n}{subject\PYZus{}id}\PY{o}{.}\PY{n}{upper}\PY{p}{(}\PY{p}{)}
+    \PY{n}{files\PYZus{}to\PYZus{}load} \PY{o}{=} \PY{p}{[}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}upper}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{\PYZus{}A1\PYZus{}E1.mat}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} 
+                     \PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}upper}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{\PYZus{}A1\PYZus{}E2.mat}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} 
+                     \PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}upper}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{\PYZus{}A1\PYZus{}E3.mat}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+    
+    \PY{n}{all\PYZus{}emg}\PY{p}{,} \PY{n}{all\PYZus{}labels}\PY{p}{,} \PY{n}{all\PYZus{}repetitions} \PY{o}{=} \PY{p}{[}\PY{p}{]}\PY{p}{,} \PY{p}{[}\PY{p}{]}\PY{p}{,} \PY{p}{[}\PY{p}{]}
+    
+    \PY{k}{for} \PY{n}{file\PYZus{}name} \PY{o+ow}{in} \PY{n}{files\PYZus{}to\PYZus{}load}\PY{p}{:}
+        \PY{n}{file\PYZus{}path} \PY{o}{=} \PY{n}{subject\PYZus{}dir} \PY{o}{/} \PY{n}{file\PYZus{}name}
+        \PY{k}{if} \PY{o+ow}{not} \PY{n}{file\PYZus{}path}\PY{o}{.}\PY{n}{is\PYZus{}file}\PY{p}{(}\PY{p}{)}\PY{p}{:}
+            \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  [Warning] File not found: }\PY{l+s+si}{\PYZob{}}\PY{n}{file\PYZus{}name}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{. Skipping.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+            \PY{k}{continue}
+        \PY{n}{mat} \PY{o}{=} \PY{n}{scipy}\PY{o}{.}\PY{n}{io}\PY{o}{.}\PY{n}{loadmat}\PY{p}{(}\PY{n}{file\PYZus{}path}\PY{p}{)}
+        
+        \PY{n}{required\PYZus{}keys} \PY{o}{=} \PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{emg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{restimulus}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{repetition}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+        \PY{k}{if} \PY{o+ow}{not} \PY{n+nb}{all}\PY{p}{(}\PY{n}{key} \PY{o+ow}{in} \PY{n}{mat} \PY{k}{for} \PY{n}{key} \PY{o+ow}{in} \PY{n}{required\PYZus{}keys}\PY{p}{)}\PY{p}{:}
+            \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  [Warning] File }\PY{l+s+si}{\PYZob{}}\PY{n}{file\PYZus{}name}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ is missing data. Skipping.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+            \PY{k}{continue}
+            
+        \PY{n}{all\PYZus{}emg}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{mat}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{emg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}
+        \PY{n}{all\PYZus{}labels}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{mat}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{restimulus}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}
+        \PY{n}{all\PYZus{}repetitions}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{mat}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{repetition}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}
+
+    \PY{k}{if} \PY{o+ow}{not} \PY{n}{all\PYZus{}emg}\PY{p}{:}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{❌ [ERROR] No valid data loaded for }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{k}{return} \PY{k+kc}{None}
+        
+    \PY{n}{full\PYZus{}emg\PYZus{}data} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{vstack}\PY{p}{(}\PY{n}{all\PYZus{}emg}\PY{p}{)}
+    \PY{n}{full\PYZus{}labels} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{vstack}\PY{p}{(}\PY{n}{all\PYZus{}labels}\PY{p}{)}
+    \PY{n}{full\PYZus{}repetitions} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{vstack}\PY{p}{(}\PY{n}{all\PYZus{}repetitions}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  1. Data Loaded.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 2. Filter Data \PYZhy{}\PYZhy{}\PYZhy{}}
+    \PY{n}{FS}\PY{p}{,} \PY{n}{CUTOFF}\PY{p}{,} \PY{n}{ORDER} \PY{o}{=} \PY{l+m+mi}{100}\PY{p}{,} \PY{l+m+mi}{5}\PY{p}{,} \PY{l+m+mi}{2}
+    \PY{n}{sos} \PY{o}{=} \PY{n}{butter}\PY{p}{(}\PY{n}{ORDER}\PY{p}{,} \PY{n}{CUTOFF}\PY{p}{,} \PY{n}{btype}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{low}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{fs}\PY{o}{=}\PY{n}{FS}\PY{p}{,} \PY{n}{output}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{sos}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+    \PY{n}{filtered\PYZus{}emg\PYZus{}data} \PY{o}{=} \PY{n}{sosfiltfilt}\PY{p}{(}\PY{n}{sos}\PY{p}{,} \PY{n}{full\PYZus{}emg\PYZus{}data}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{0}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  2. Data Filtered.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 3. Window Data \PYZhy{}\PYZhy{}\PYZhy{}}
+    \PY{n}{WIN\PYZus{}LEN\PYZus{}MS}\PY{p}{,} \PY{n}{WIN\PYZus{}STRIDE\PYZus{}MS} \PY{o}{=} \PY{l+m+mi}{400}\PY{p}{,} \PY{l+m+mi}{10}
+    \PY{n}{win\PYZus{}length} \PY{o}{=} \PY{n+nb}{int}\PY{p}{(}\PY{n}{FS} \PY{o}{*} \PY{p}{(}\PY{n}{WIN\PYZus{}LEN\PYZus{}MS} \PY{o}{/} \PY{l+m+mi}{1000}\PY{p}{)}\PY{p}{)}
+    \PY{n}{win\PYZus{}stride} \PY{o}{=} \PY{n+nb}{int}\PY{p}{(}\PY{n}{FS} \PY{o}{*} \PY{p}{(}\PY{n}{WIN\PYZus{}STRIDE\PYZus{}MS} \PY{o}{/} \PY{l+m+mi}{1000}\PY{p}{)}\PY{p}{)}
+    
+    \PY{k}{if} \PY{n}{filtered\PYZus{}emg\PYZus{}data}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]} \PY{o}{\PYZlt{}} \PY{n}{win\PYZus{}length}\PY{p}{:}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  [Warning] Not enough data to window subject }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{. Skipping.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{k}{return} \PY{k+kc}{None}
+    
+    \PY{n}{windows\PYZus{}emg} \PY{o}{=} \PY{n}{sliding\PYZus{}window\PYZus{}view}\PY{p}{(}\PY{n}{filtered\PYZus{}emg\PYZus{}data}\PY{p}{,} 
+                                      \PY{n}{window\PYZus{}shape}\PY{o}{=}\PY{p}{(}\PY{n}{win\PYZus{}length}\PY{p}{,}\PY{p}{)}\PY{p}{,} 
+                                      \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{0}\PY{p}{)}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{win\PYZus{}stride}\PY{p}{]}
+    
+    \PY{n}{num\PYZus{}windows} \PY{o}{=} \PY{n}{windows\PYZus{}emg}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}
+    \PY{n}{window\PYZus{}labels} \PY{o}{=} \PY{n}{full\PYZus{}labels}\PY{p}{[}\PY{n}{win\PYZus{}length} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{:}\PY{p}{]}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{win\PYZus{}stride}\PY{p}{]}\PY{o}{.}\PY{n}{squeeze}\PY{p}{(}\PY{p}{)}
+    \PY{n}{window\PYZus{}repetitions} \PY{o}{=} \PY{n}{full\PYZus{}repetitions}\PY{p}{[}\PY{n}{win\PYZus{}length} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{:}\PY{p}{]}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{win\PYZus{}stride}\PY{p}{]}\PY{o}{.}\PY{n}{squeeze}\PY{p}{(}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  3. Data Windowed.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 4. Extract Features \PYZhy{}\PYZhy{}\PYZhy{}}
+    \PY{n}{features\PYZus{}mav} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{mean}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{abs}\PY{p}{(}\PY{n}{windows\PYZus{}emg}\PY{p}{)}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{)}
+    \PY{n}{features\PYZus{}var} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{var}\PY{p}{(}\PY{n}{windows\PYZus{}emg}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{)}
+    \PY{n}{features\PYZus{}wl} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{sum}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{abs}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{diff}\PY{p}{(}\PY{n}{windows\PYZus{}emg}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{)}\PY{p}{)}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{)}
+    \PY{n}{features\PYZus{}hist} \PY{o}{=} \PY{n}{extract\PYZus{}hist\PYZus{}features}\PY{p}{(}\PY{n}{windows\PYZus{}emg}\PY{p}{)} \PY{c+c1}{\PYZsh{} Needs Cell 14\PYZsq{}s function}
+    \PY{n}{features\PYZus{}mdwt} \PY{o}{=} \PY{n}{extract\PYZus{}mdwt\PYZus{}features}\PY{p}{(}\PY{n}{windows\PYZus{}emg}\PY{p}{)} \PY{c+c1}{\PYZsh{} Needs Cell 14\PYZsq{}s function}
+    
+    \PY{n}{feature\PYZus{}sets} \PY{o}{=} \PY{p}{\PYZob{}}
+        \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{MAV (}\PY{l+s+si}{\PYZob{}}\PY{n}{features\PYZus{}mav}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{features\PYZus{}mav}\PY{p}{,}
+        \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{VAR (}\PY{l+s+si}{\PYZob{}}\PY{n}{features\PYZus{}var}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{features\PYZus{}var}\PY{p}{,}
+        \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{WL (}\PY{l+s+si}{\PYZob{}}\PY{n}{features\PYZus{}wl}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{features\PYZus{}wl}\PY{p}{,}
+        \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{HIST (}\PY{l+s+si}{\PYZob{}}\PY{n}{features\PYZus{}hist}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{features\PYZus{}hist}\PY{p}{,}
+        \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mDWT (}\PY{l+s+si}{\PYZob{}}\PY{n}{features\PYZus{}mdwt}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{features\PYZus{}mdwt}
+    \PY{p}{\PYZcb{}}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  4. Features Extracted.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 5. Define Classifiers \PYZam{} Splits \PYZhy{}\PYZhy{}\PYZhy{}}
+    \PY{n}{classifier\PYZus{}pipelines} \PY{o}{=} \PY{p}{\PYZob{}}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{LDA}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{LinearDiscriminantAnalysis}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{]}\PY{p}{)}\PY{p}{,}
+        
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Linear SVM}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{StandardScaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,} 
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{LinearSVC}\PY{p}{(}\PY{n}{random\PYZus{}state}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{,} \PY{n}{max\PYZus{}iter}\PY{o}{=}\PY{l+m+mi}{2000}\PY{p}{,} \PY{n}{dual}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}\PY{p}{)} \PY{c+c1}{\PYZsh{} \PYZlt{}\PYZhy{}\PYZhy{} 🚀 YOUR OPTIMIZATION}
+        \PY{p}{]}\PY{p}{)}\PY{p}{,}
+        
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{k\PYZhy{}NN (k=5)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{StandardScaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,} 
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{KNeighborsClassifier}\PY{p}{(}\PY{n}{n\PYZus{}neighbors}\PY{o}{=}\PY{l+m+mi}{5}\PY{p}{,} \PY{n}{n\PYZus{}jobs}\PY{o}{=}\PY{l+m+mi}{4}\PY{p}{)}\PY{p}{)} \PY{c+c1}{\PYZsh{} Using 4 cores}
+        \PY{p}{]}\PY{p}{)}\PY{p}{,}
+        
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{RBF SVM}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{StandardScaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,} 
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{SVC}\PY{p}{(}\PY{n}{kernel}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{rbf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{gamma}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{auto}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{random\PYZus{}state}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{)}\PY{p}{)} \PY{c+c1}{\PYZsh{} Still the main bottleneck}
+        \PY{p}{]}\PY{p}{)}\PY{p}{,}
+        
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{MLP}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{StandardScaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,} 
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{MLPClassifier}\PY{p}{(}\PY{n}{hidden\PYZus{}layer\PYZus{}sizes}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{100}\PY{p}{,}\PY{p}{)}\PY{p}{,} \PY{n}{max\PYZus{}iter}\PY{o}{=}\PY{l+m+mi}{500}\PY{p}{,} 
+                                  \PY{n}{random\PYZus{}state}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{,} \PY{n}{early\PYZus{}stopping}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}\PY{p}{)}
+        \PY{p}{]}\PY{p}{)}
+    \PY{p}{\PYZcb{}}
+    
+    \PY{n}{train\PYZus{}reps} \PY{o}{=} \PY{p}{[}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{3}\PY{p}{,} \PY{l+m+mi}{4}\PY{p}{,} \PY{l+m+mi}{5}\PY{p}{,} \PY{l+m+mi}{9}\PY{p}{]}
+    \PY{n}{test\PYZus{}reps} \PY{o}{=} \PY{p}{[}\PY{l+m+mi}{2}\PY{p}{,} \PY{l+m+mi}{6}\PY{p}{,} \PY{l+m+mi}{7}\PY{p}{,} \PY{l+m+mi}{8}\PY{p}{,} \PY{l+m+mi}{10}\PY{p}{]}
+    \PY{n}{SUBSAMPLE\PYZus{}FACTOR} \PY{o}{=} \PY{l+m+mi}{10}
+    \PY{n}{results} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  5. Classifiers Defined. Starting benchmark loop...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 6. Run Benchmark Loop \PYZhy{}\PYZhy{}\PYZhy{}}
+    \PY{k}{for} \PY{n}{feat\PYZus{}name}\PY{p}{,} \PY{n}{X\PYZus{}full} \PY{o+ow}{in} \PY{n}{feature\PYZus{}sets}\PY{o}{.}\PY{n}{items}\PY{p}{(}\PY{p}{)}\PY{p}{:}
+        \PY{n}{train\PYZus{}mask} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{isin}\PY{p}{(}\PY{n}{window\PYZus{}repetitions}\PY{p}{,} \PY{n}{train\PYZus{}reps}\PY{p}{)}
+        \PY{n}{test\PYZus{}mask} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{isin}\PY{p}{(}\PY{n}{window\PYZus{}repetitions}\PY{p}{,} \PY{n}{test\PYZus{}reps}\PY{p}{)}
+        
+        \PY{n}{X\PYZus{}train\PYZus{}full}\PY{p}{,} \PY{n}{y\PYZus{}train\PYZus{}full} \PY{o}{=} \PY{n}{X\PYZus{}full}\PY{p}{[}\PY{n}{train\PYZus{}mask}\PY{p}{]}\PY{p}{,} \PY{n}{window\PYZus{}labels}\PY{p}{[}\PY{n}{train\PYZus{}mask}\PY{p}{]}
+        \PY{n}{X\PYZus{}test}\PY{p}{,} \PY{n}{y\PYZus{}test} \PY{o}{=} \PY{n}{X\PYZus{}full}\PY{p}{[}\PY{n}{test\PYZus{}mask}\PY{p}{]}\PY{p}{,} \PY{n}{window\PYZus{}labels}\PY{p}{[}\PY{n}{test\PYZus{}mask}\PY{p}{]}
+        
+        \PY{k}{if} \PY{n}{X\PYZus{}test}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]} \PY{o}{==} \PY{l+m+mi}{0}\PY{p}{:}
+            \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{    [Warning] No test data for }\PY{l+s+si}{\PYZob{}}\PY{n}{feat\PYZus{}name}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{. Skipping.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+            \PY{k}{continue}
+            
+        \PY{n}{X\PYZus{}train} \PY{o}{=} \PY{n}{X\PYZus{}train\PYZus{}full}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{SUBSAMPLE\PYZus{}FACTOR}\PY{p}{]}
+        \PY{n}{y\PYZus{}train} \PY{o}{=} \PY{n}{y\PYZus{}train\PYZus{}full}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{SUBSAMPLE\PYZus{}FACTOR}\PY{p}{]}
+        
+        \PY{k}{for} \PY{n}{clf\PYZus{}name}\PY{p}{,} \PY{n}{pipeline} \PY{o+ow}{in} \PY{n}{classifier\PYZus{}pipelines}\PY{o}{.}\PY{n}{items}\PY{p}{(}\PY{p}{)}\PY{p}{:}
+            \PY{n}{start\PYZus{}train} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+            \PY{n}{pipeline}\PY{o}{.}\PY{n}{fit}\PY{p}{(}\PY{n}{X\PYZus{}train}\PY{p}{,} \PY{n}{y\PYZus{}train}\PY{p}{)}
+            \PY{n}{end\PYZus{}train} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+            
+            \PY{n}{start\PYZus{}pred} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+            \PY{n}{y\PYZus{}pred} \PY{o}{=} \PY{n}{pipeline}\PY{o}{.}\PY{n}{predict}\PY{p}{(}\PY{n}{X\PYZus{}test}\PY{p}{)}
+            \PY{n}{end\PYZus{}pred} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+            
+            \PY{n}{acc} \PY{o}{=} \PY{n}{accuracy\PYZus{}score}\PY{p}{(}\PY{n}{y\PYZus{}test}\PY{p}{,} \PY{n}{y\PYZus{}pred}\PY{p}{)}
+            \PY{n}{results}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{p}{\PYZob{}}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Subject}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{subject\PYZus{}id}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Feature}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{feat\PYZus{}name}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Classifier}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{clf\PYZus{}name}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Train Time (s)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{round}\PY{p}{(}\PY{n}{end\PYZus{}train} \PY{o}{\PYZhy{}} \PY{n}{start\PYZus{}train}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pred. Time (s)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{round}\PY{p}{(}\PY{n}{end\PYZus{}pred} \PY{o}{\PYZhy{}} \PY{n}{start\PYZus{}pred}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Accuracy (}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{round}\PY{p}{(}\PY{n}{acc} \PY{o}{*} \PY{l+m+mi}{100}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}
+            \PY{p}{\PYZcb{}}\PY{p}{)}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  \PYZhy{}\PYZhy{}\PYZhy{} Finished Benchmark for }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{k}{return} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}\PY{n}{results}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}}
+\PY{c+c1}{\PYZsh{} STEP 2: DEFINE COMPLEX FEATURES (Requires Cell 14 to be run)}
+\PY{c+c1}{\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}}
+\PY{k+kn}{import} \PY{n+nn}{pywt}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Defining complex feature extractors...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{k}{def} \PY{n+nf}{extract\PYZus{}hist\PYZus{}features}\PY{p}{(}\PY{n}{windows}\PY{p}{)}\PY{p}{:}
+    \PY{n}{n\PYZus{}windows}\PY{p}{,} \PY{n}{n\PYZus{}channels}\PY{p}{,} \PY{n}{n\PYZus{}samples} \PY{o}{=} \PY{n}{windows}\PY{o}{.}\PY{n}{shape}
+    \PY{n}{n\PYZus{}bins} \PY{o}{=} \PY{l+m+mi}{10}
+    \PY{n}{hist\PYZus{}range} \PY{o}{=} \PY{p}{(}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.1}\PY{p}{,} \PY{l+m+mf}{0.1}\PY{p}{)} \PY{c+c1}{\PYZsh{} Using fixed range}
+    \PY{n}{features\PYZus{}hist} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{empty}\PY{p}{(}\PY{p}{(}\PY{n}{n\PYZus{}windows}\PY{p}{,} \PY{n}{n\PYZus{}channels} \PY{o}{*} \PY{n}{n\PYZus{}bins}\PY{p}{)}\PY{p}{)}
+    
+    \PY{k}{for} \PY{n}{i} \PY{o+ow}{in} \PY{n+nb}{range}\PY{p}{(}\PY{n}{n\PYZus{}windows}\PY{p}{)}\PY{p}{:}
+        \PY{n}{window} \PY{o}{=} \PY{n}{windows}\PY{p}{[}\PY{n}{i}\PY{p}{]}
+        \PY{n}{hists\PYZus{}for\PYZus{}this\PYZus{}window} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+        \PY{k}{for} \PY{n}{j} \PY{o+ow}{in} \PY{n+nb}{range}\PY{p}{(}\PY{n}{n\PYZus{}channels}\PY{p}{)}\PY{p}{:}
+            \PY{n}{hist}\PY{p}{,} \PY{n}{\PYZus{}} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{histogram}\PY{p}{(}\PY{n}{window}\PY{p}{[}\PY{n}{j}\PY{p}{,} \PY{p}{:}\PY{p}{]}\PY{p}{,} \PY{n}{bins}\PY{o}{=}\PY{n}{n\PYZus{}bins}\PY{p}{,} \PY{n+nb}{range}\PY{o}{=}\PY{n}{hist\PYZus{}range}\PY{p}{)}
+            \PY{n}{hists\PYZus{}for\PYZus{}this\PYZus{}window}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{hist}\PY{p}{)}
+        \PY{n}{features\PYZus{}hist}\PY{p}{[}\PY{n}{i}\PY{p}{]} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{n}{hists\PYZus{}for\PYZus{}this\PYZus{}window}\PY{p}{)}\PY{o}{.}\PY{n}{flatten}\PY{p}{(}\PY{p}{)}
+    \PY{k}{return} \PY{n}{features\PYZus{}hist}
+
+\PY{k}{def} \PY{n+nf}{extract\PYZus{}mdwt\PYZus{}features}\PY{p}{(}\PY{n}{windows}\PY{p}{)}\PY{p}{:}
+    \PY{n}{wavelet} \PY{o}{=} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{sym4}\PY{l+s+s1}{\PYZsq{}}
+    \PY{n}{level} \PY{o}{=} \PY{l+m+mi}{3}
+    \PY{n}{n\PYZus{}windows}\PY{p}{,} \PY{n}{n\PYZus{}channels}\PY{p}{,} \PY{n}{n\PYZus{}samples} \PY{o}{=} \PY{n}{windows}\PY{o}{.}\PY{n}{shape}
+    
+    \PY{c+c1}{\PYZsh{} Dummy run to find coeff length}
+    \PY{k}{with} \PY{n}{np}\PY{o}{.}\PY{n}{errstate}\PY{p}{(}\PY{n}{invalid}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{ignore}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{:} \PY{c+c1}{\PYZsh{} Suppress expected warnings}
+        \PY{n}{dummy\PYZus{}coeffs} \PY{o}{=} \PY{n}{pywt}\PY{o}{.}\PY{n}{wavedec}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{random}\PY{o}{.}\PY{n}{rand}\PY{p}{(}\PY{n}{n\PYZus{}samples}\PY{p}{)}\PY{p}{,} \PY{n}{wavelet}\PY{p}{,} \PY{n}{level}\PY{o}{=}\PY{n}{level}\PY{p}{)}
+    \PY{n}{coeff\PYZus{}length} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{sum}\PY{p}{(}\PY{p}{[}\PY{n+nb}{len}\PY{p}{(}\PY{n}{c}\PY{p}{)} \PY{k}{for} \PY{n}{c} \PY{o+ow}{in} \PY{n}{dummy\PYZus{}coeffs}\PY{p}{]}\PY{p}{)}
+    
+    \PY{n}{features\PYZus{}mdwt} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{empty}\PY{p}{(}\PY{p}{(}\PY{n}{n\PYZus{}windows}\PY{p}{,} \PY{n}{n\PYZus{}channels} \PY{o}{*} \PY{n}{coeff\PYZus{}length}\PY{p}{)}\PY{p}{)}
+    
+    \PY{k}{for} \PY{n}{i} \PY{o+ow}{in} \PY{n+nb}{range}\PY{p}{(}\PY{n}{n\PYZus{}windows}\PY{p}{)}\PY{p}{:}
+        \PY{n}{window} \PY{o}{=} \PY{n}{windows}\PY{p}{[}\PY{n}{i}\PY{p}{]}
+        \PY{n}{coeffs\PYZus{}for\PYZus{}this\PYZus{}window} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+        \PY{k}{for} \PY{n}{j} \PY{o+ow}{in} \PY{n+nb}{range}\PY{p}{(}\PY{n}{n\PYZus{}channels}\PY{p}{)}\PY{p}{:}
+            \PY{k}{with} \PY{n}{np}\PY{o}{.}\PY{n}{errstate}\PY{p}{(}\PY{n}{invalid}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{ignore}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{:} \PY{c+c1}{\PYZsh{} Suppress expected warnings}
+                \PY{n}{coeffs} \PY{o}{=} \PY{n}{pywt}\PY{o}{.}\PY{n}{wavedec}\PY{p}{(}\PY{n}{window}\PY{p}{[}\PY{n}{j}\PY{p}{,} \PY{p}{:}\PY{p}{]}\PY{p}{,} \PY{n}{wavelet}\PY{p}{,} \PY{n}{level}\PY{o}{=}\PY{n}{level}\PY{p}{)}
+            \PY{n}{coeffs\PYZus{}flat} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{concatenate}\PY{p}{(}\PY{n}{coeffs}\PY{p}{)}
+            \PY{n}{coeffs\PYZus{}for\PYZus{}this\PYZus{}window}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{coeffs\PYZus{}flat}\PY{p}{)}
+        \PY{n}{features\PYZus{}mdwt}\PY{p}{[}\PY{n}{i}\PY{p}{]} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{n}{coeffs\PYZus{}for\PYZus{}this\PYZus{}window}\PY{p}{)}\PY{o}{.}\PY{n}{flatten}\PY{p}{(}\PY{p}{)}
+    \PY{k}{return} \PY{n}{features\PYZus{}mdwt}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{All functions defined.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}}
+\PY{c+c1}{\PYZsh{} STEP 3: RUN THE 27\PYZhy{}SUBJECT LOOP}
+\PY{c+c1}{\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🚀🚀🚀 STARTING OPTIMIZED 27\PYZhy{}SUBJECT BENCHMARK 🚀🚀🚀 \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Applying Option B (LinearSVC). Estimated Time: \PYZti{}10\PYZhy{}12 hours.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{This will still take a long time, but not 3 days.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{subject\PYZus{}list} \PY{o}{=} \PY{p}{[}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{s}\PY{l+s+si}{\PYZob{}}\PY{n}{i}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}} \PY{k}{for} \PY{n}{i} \PY{o+ow}{in} \PY{n+nb}{range}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{28}\PY{p}{)}\PY{p}{]}
+\PY{n}{all\PYZus{}results} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+\PY{n}{total\PYZus{}start\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+
+\PY{k}{for} \PY{n}{i}\PY{p}{,} \PY{n}{subject\PYZus{}id} \PY{o+ow}{in} \PY{n+nb}{enumerate}\PY{p}{(}\PY{n}{subject\PYZus{}list}\PY{p}{)}\PY{p}{:}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} Processing Subject }\PY{l+s+si}{\PYZob{}}\PY{n}{i}\PY{o}{+}\PY{l+m+mi}{1}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{/}\PY{l+s+si}{\PYZob{}}\PY{n+nb}{len}\PY{p}{(}\PY{n}{subject\PYZus{}list}\PY{p}{)}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ (}\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{) \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n}{subject\PYZus{}start\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+    
+    \PY{k}{try}\PY{p}{:}
+        \PY{n}{subject\PYZus{}results\PYZus{}df} \PY{o}{=} \PY{n}{run\PYZus{}full\PYZus{}benchmark}\PY{p}{(}\PY{n}{subject\PYZus{}id}\PY{p}{)}
+        
+        \PY{k}{if} \PY{n}{subject\PYZus{}results\PYZus{}df} \PY{o+ow}{is} \PY{o+ow}{not} \PY{k+kc}{None}\PY{p}{:}
+            \PY{n}{all\PYZus{}results}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{subject\PYZus{}results\PYZus{}df}\PY{p}{)}
+            \PY{n}{subject\PYZus{}end\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+            \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ Finished }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ in }\PY{l+s+si}{\PYZob{}}\PY{p}{(}\PY{n}{subject\PYZus{}end\PYZus{}time}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{subject\PYZus{}start\PYZus{}time}\PY{p}{)}\PY{o}{/}\PY{l+m+mi}{60}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ minutes.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{k}{else}\PY{p}{:}
+            \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{⚠️ Skipped }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ due to errors.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{k}{except} \PY{n+ne}{Exception} \PY{k}{as} \PY{n}{e}\PY{p}{:}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{❌ [FATAL ERROR] Pipeline failed for }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{: }\PY{l+s+si}{\PYZob{}}\PY{n}{e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Moving to the next subject...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{k}{continue}
+
+\PY{n}{total\PYZus{}end\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🏆🏆🏆 FULL BENCHMARK COMPLETE 🏆🏆🏆 \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Total Execution Time: }\PY{l+s+si}{\PYZob{}}\PY{p}{(}\PY{n}{total\PYZus{}end\PYZus{}time}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{total\PYZus{}start\PYZus{}time}\PY{p}{)}\PY{o}{/}\PY{l+m+mi}{3600}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ hours.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 3. Create Final DataFrame \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{k}{if} \PY{o+ow}{not} \PY{n}{all\PYZus{}results}\PY{p}{:}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{No results were generated. Exiting.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{k}{else}\PY{p}{:}
+    \PY{n}{final\PYZus{}results\PYZus{}df} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{concat}\PY{p}{(}\PY{n}{all\PYZus{}results}\PY{p}{,} \PY{n}{ignore\PYZus{}index}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
+    
+    \PY{n}{results\PYZus{}file\PYZus{}path} \PY{o}{=} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{full\PYZus{}benchmark\PYZus{}results\PYZus{}27\PYZus{}subjects.csv}\PY{l+s+s2}{\PYZdq{}}
+    \PY{n}{final\PYZus{}results\PYZus{}df}\PY{o}{.}\PY{n}{to\PYZus{}csv}\PY{p}{(}\PY{n}{results\PYZus{}file\PYZus{}path}\PY{p}{,} \PY{n}{index}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ All results saved to: }\PY{l+s+si}{\PYZob{}}\PY{n}{results\PYZus{}file\PYZus{}path}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 📊 Final Accuracy Summary (Averaged Across All 27 Subjects) \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    
+    \PY{n}{summary\PYZus{}table} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{pivot\PYZus{}table}\PY{p}{(}\PY{n}{final\PYZus{}results\PYZus{}df}\PY{p}{,}
+                                   \PY{n}{values}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Accuracy (}\PY{l+s+s1}{\PYZpc{}}\PY{l+s+s1}{)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} 
+                                   \PY{n}{index}\PY{o}{=}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Feature}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+                                   \PY{n}{columns}\PY{o}{=}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Classifier}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+                                   \PY{n}{aggfunc}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{mean}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+    
+    \PY{n}{summary\PYZus{}table}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Overall Mean}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]} \PY{o}{=} \PY{n}{summary\PYZus{}table}\PY{o}{.}\PY{n}{mean}\PY{p}{(}\PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{1}\PY{p}{)}
+    \PY{n}{summary\PYZus{}table} \PY{o}{=} \PY{n}{summary\PYZus{}table}\PY{o}{.}\PY{n}{sort\PYZus{}values}\PY{p}{(}\PY{n}{by}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Overall Mean}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ascending}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{n}{summary\PYZus{}table}\PY{o}{.}\PY{n}{to\PYZus{}markdown}\PY{p}{(}\PY{n}{floatfmt}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{.2f}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+/usr/lib/python3/dist-packages/scipy/\_\_init\_\_.py:146: UserWarning: A NumPy
+version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected
+version 1.26.1
+  warnings.warn(f"A NumPy version >=\{np\_minversion\} and <\{np\_maxversion\}"
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Defining complex feature extractors{\ldots}
+All functions defined.
+
+--- 🚀🚀🚀 STARTING OPTIMIZED 27-SUBJECT BENCHMARK 🚀🚀🚀 ---
+Applying Option B (LinearSVC). Estimated Time: \textasciitilde{}10-12 hours.
+This will still take a long time, but not 3 days.
+
+--- Processing Subject 1/27 (s1) ---
+--- Processing Subject: s1 ---
+  1. Data Loaded.
+  2. Data Filtered.
+  3. Data Windowed.
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{ }{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+
+\end{Verbatim}
+\end{tcolorbox}
+
+
+    % Add a bibliography block to the postdoc
+    
+    
+    
+\end{document}

@@ -1,0 +1,2240 @@
+\documentclass[11pt]{article}
+
+    \usepackage[breakable]{tcolorbox}
+    \usepackage{parskip} % Stop auto-indenting (to mimic markdown behaviour)
+    
+
+    % Basic figure setup, for now with no caption control since it's done
+    % automatically by Pandoc (which extracts ![](path) syntax from Markdown).
+    \usepackage{graphicx}
+    % Keep aspect ratio if custom image width or height is specified
+    \setkeys{Gin}{keepaspectratio}
+    % Maintain compatibility with old templates. Remove in nbconvert 6.0
+    \let\Oldincludegraphics\includegraphics
+    % Ensure that by default, figures have no caption (until we provide a
+    % proper Figure object with a Caption API and a way to capture that
+    % in the conversion process - todo).
+    \usepackage{caption}
+    \DeclareCaptionFormat{nocaption}{}
+    \captionsetup{format=nocaption,aboveskip=0pt,belowskip=0pt}
+
+    \usepackage{float}
+    \floatplacement{figure}{H} % forces figures to be placed at the correct location
+    \usepackage{xcolor} % Allow colors to be defined
+    \usepackage{enumerate} % Needed for markdown enumerations to work
+    \usepackage{geometry} % Used to adjust the document margins
+    \usepackage{amsmath} % Equations
+    \usepackage{amssymb} % Equations
+    \usepackage{textcomp} % defines textquotesingle
+    % Hack from http://tex.stackexchange.com/a/47451/13684:
+    \AtBeginDocument{%
+        \def\PYZsq{\textquotesingle}% Upright quotes in Pygmentized code
+    }
+    \usepackage{upquote} % Upright quotes for verbatim code
+    \usepackage{eurosym} % defines \euro
+
+    \usepackage{iftex}
+    \ifPDFTeX
+        \usepackage[T1]{fontenc}
+        \IfFileExists{alphabeta.sty}{
+              \usepackage{alphabeta}
+          }{
+              \usepackage[mathletters]{ucs}
+              \usepackage[utf8x]{inputenc}
+          }
+    \else
+        \usepackage{fontspec}
+        \usepackage{unicode-math}
+    \fi
+
+    \usepackage{fancyvrb} % verbatim replacement that allows latex
+    \usepackage{grffile} % extends the file name processing of package graphics
+                         % to support a larger range
+    \makeatletter % fix for old versions of grffile with XeLaTeX
+    \@ifpackagelater{grffile}{2019/11/01}
+    {
+      % Do nothing on new versions
+    }
+    {
+      \def\Gread@@xetex#1{%
+        \IfFileExists{"\Gin@base".bb}%
+        {\Gread@eps{\Gin@base.bb}}%
+        {\Gread@@xetex@aux#1}%
+      }
+    }
+    \makeatother
+    \usepackage[Export]{adjustbox} % Used to constrain images to a maximum size
+    \adjustboxset{max size={0.9\linewidth}{0.9\paperheight}}
+
+    % The hyperref package gives us a pdf with properly built
+    % internal navigation ('pdf bookmarks' for the table of contents,
+    % internal cross-reference links, web links for URLs, etc.)
+    \usepackage{hyperref}
+    % The default LaTeX title has an obnoxious amount of whitespace. By default,
+    % titling removes some of it. It also provides customization options.
+    \usepackage{titling}
+    \usepackage{longtable} % longtable support required by pandoc >1.10
+    \usepackage{booktabs}  % table support for pandoc > 1.12.2
+    \usepackage{array}     % table support for pandoc >= 2.11.3
+    \usepackage{calc}      % table minipage width calculation for pandoc >= 2.11.1
+    \usepackage[inline]{enumitem} % IRkernel/repr support (it uses the enumerate* environment)
+    \usepackage[normalem]{ulem} % ulem is needed to support strikethroughs (\sout)
+                                % normalem makes italics be italics, not underlines
+    \usepackage{soul}      % strikethrough (\st) support for pandoc >= 3.0.0
+    \usepackage{mathrsfs}
+    
+
+    
+    % Colors for the hyperref package
+    \definecolor{urlcolor}{rgb}{0,.145,.698}
+    \definecolor{linkcolor}{rgb}{.71,0.21,0.01}
+    \definecolor{citecolor}{rgb}{.12,.54,.11}
+
+    % ANSI colors
+    \definecolor{ansi-black}{HTML}{3E424D}
+    \definecolor{ansi-black-intense}{HTML}{282C36}
+    \definecolor{ansi-red}{HTML}{E75C58}
+    \definecolor{ansi-red-intense}{HTML}{B22B31}
+    \definecolor{ansi-green}{HTML}{00A250}
+    \definecolor{ansi-green-intense}{HTML}{007427}
+    \definecolor{ansi-yellow}{HTML}{DDB62B}
+    \definecolor{ansi-yellow-intense}{HTML}{B27D12}
+    \definecolor{ansi-blue}{HTML}{208FFB}
+    \definecolor{ansi-blue-intense}{HTML}{0065CA}
+    \definecolor{ansi-magenta}{HTML}{D160C4}
+    \definecolor{ansi-magenta-intense}{HTML}{A03196}
+    \definecolor{ansi-cyan}{HTML}{60C6C8}
+    \definecolor{ansi-cyan-intense}{HTML}{258F8F}
+    \definecolor{ansi-white}{HTML}{C5C1B4}
+    \definecolor{ansi-white-intense}{HTML}{A1A6B2}
+    \definecolor{ansi-default-inverse-fg}{HTML}{FFFFFF}
+    \definecolor{ansi-default-inverse-bg}{HTML}{000000}
+
+    % common color for the border for error outputs.
+    \definecolor{outerrorbackground}{HTML}{FFDFDF}
+
+    % commands and environments needed by pandoc snippets
+    % extracted from the output of `pandoc -s`
+    \providecommand{\tightlist}{%
+      \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+    % Add ',fontsize=\small' for more characters per line
+    \newenvironment{Shaded}{}{}
+    \newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{{#1}}}
+    \newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{{#1}}}}
+    \newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{{#1}}}
+    \newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{{#1}}}
+    \newcommand{\RegionMarkerTok}[1]{{#1}}
+    \newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\NormalTok}[1]{{#1}}
+
+    % Additional commands for more recent versions of Pandoc
+    \newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{{#1}}}
+    \newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{{#1}}}
+    \newcommand{\ImportTok}[1]{{#1}}
+    \newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{{#1}}}}
+    \newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{{#1}}}
+    \newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{{#1}}}
+    \newcommand{\BuiltInTok}[1]{{#1}}
+    \newcommand{\ExtensionTok}[1]{{#1}}
+    \newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{{#1}}}
+    \newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{{#1}}}
+    \newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \makeatletter
+    \newsavebox\pandoc@box
+    \newcommand*\pandocbounded[1]{%
+      \sbox\pandoc@box{#1}%
+      % scaling factors for width and height
+      \Gscale@div\@tempa\textheight{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+      \Gscale@div\@tempb\linewidth{\wd\pandoc@box}%
+      % select the smaller of both
+      \ifdim\@tempb\p@<\@tempa\p@
+        \let\@tempa\@tempb
+      \fi
+      % scaling accordingly (\@tempa < 1)
+      \ifdim\@tempa\p@<\p@
+        \scalebox{\@tempa}{\usebox\pandoc@box}%
+      % scaling not needed, use as it is
+      \else
+        \usebox{\pandoc@box}%
+      \fi
+    }
+    \makeatother
+
+    % Define a nice break command that doesn't care if a line doesn't already
+    % exist.
+    \def\br{\hspace*{\fill} \\* }
+    % Math Jax compatibility definitions
+    \def\gt{>}
+    \def\lt{<}
+    \let\Oldtex\TeX
+    \let\Oldlatex\LaTeX
+    \renewcommand{\TeX}{\textrm{\Oldtex}}
+    \renewcommand{\LaTeX}{\textrm{\Oldlatex}}
+    % Document parameters
+    % Document title
+    \title{lean\_cpu\_run}
+    
+    
+    
+    
+    
+    
+    
+% Pygments definitions
+\makeatletter
+\def\PY@reset{\let\PY@it=\relax \let\PY@bf=\relax%
+    \let\PY@ul=\relax \let\PY@tc=\relax%
+    \let\PY@bc=\relax \let\PY@ff=\relax}
+\def\PY@tok#1{\csname PY@tok@#1\endcsname}
+\def\PY@toks#1+{\ifx\relax#1\empty\else%
+    \PY@tok{#1}\expandafter\PY@toks\fi}
+\def\PY@do#1{\PY@bc{\PY@tc{\PY@ul{%
+    \PY@it{\PY@bf{\PY@ff{#1}}}}}}}
+\def\PY#1#2{\PY@reset\PY@toks#1+\relax+\PY@do{#2}}
+
+\@namedef{PY@tok@w}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.73,0.73}{##1}}}
+\@namedef{PY@tok@c}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cp}{\def\PY@tc##1{\textcolor[rgb]{0.61,0.40,0.00}{##1}}}
+\@namedef{PY@tok@k}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kt}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.00,0.25}{##1}}}
+\@namedef{PY@tok@o}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ow}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@nb}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nf}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@ne}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.80,0.25,0.22}{##1}}}
+\@namedef{PY@tok@nv}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@no}{\def\PY@tc##1{\textcolor[rgb]{0.53,0.00,0.00}{##1}}}
+\@namedef{PY@tok@nl}{\def\PY@tc##1{\textcolor[rgb]{0.46,0.46,0.00}{##1}}}
+\@namedef{PY@tok@ni}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@na}{\def\PY@tc##1{\textcolor[rgb]{0.41,0.47,0.13}{##1}}}
+\@namedef{PY@tok@nt}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nd}{\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@s}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sd}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@si}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@se}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.36,0.12}{##1}}}
+\@namedef{PY@tok@sr}{\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@ss}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sx}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@m}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@gh}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gu}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.50,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gd}{\def\PY@tc##1{\textcolor[rgb]{0.63,0.00,0.00}{##1}}}
+\@namedef{PY@tok@gi}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.52,0.00}{##1}}}
+\@namedef{PY@tok@gr}{\def\PY@tc##1{\textcolor[rgb]{0.89,0.00,0.00}{##1}}}
+\@namedef{PY@tok@ge}{\let\PY@it=\textit}
+\@namedef{PY@tok@gs}{\let\PY@bf=\textbf}
+\@namedef{PY@tok@gp}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@go}{\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@gt}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.27,0.87}{##1}}}
+\@namedef{PY@tok@err}{\def\PY@bc##1{{\setlength{\fboxsep}{\string -\fboxrule}\fcolorbox[rgb]{1.00,0.00,0.00}{1,1,1}{\strut ##1}}}}
+\@namedef{PY@tok@kc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kd}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kr}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@bp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@fm}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@vc}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vg}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vi}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vm}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sa}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sb}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sc}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@dl}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s2}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sh}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s1}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@mb}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mf}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mh}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mi}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@il}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mo}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ch}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cm}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cpf}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@c1}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cs}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+
+\def\PYZbs{\char`\\}
+\def\PYZus{\char`\_}
+\def\PYZob{\char`\{}
+\def\PYZcb{\char`\}}
+\def\PYZca{\char`\^}
+\def\PYZam{\char`\&}
+\def\PYZlt{\char`\<}
+\def\PYZgt{\char`\>}
+\def\PYZsh{\char`\#}
+\def\PYZpc{\char`\%}
+\def\PYZdl{\char`\$}
+\def\PYZhy{\char`\-}
+\def\PYZsq{\char`\'}
+\def\PYZdq{\char`\"}
+\def\PYZti{\char`\~}
+% for compatibility with earlier versions
+\def\PYZat{@}
+\def\PYZlb{[}
+\def\PYZrb{]}
+\makeatother
+
+
+    % For linebreaks inside Verbatim environment from package fancyvrb.
+    \makeatletter
+        \newbox\Wrappedcontinuationbox
+        \newbox\Wrappedvisiblespacebox
+        \newcommand*\Wrappedvisiblespace {\textcolor{red}{\textvisiblespace}}
+        \newcommand*\Wrappedcontinuationsymbol {\textcolor{red}{\llap{\tiny$\m@th\hookrightarrow$}}}
+        \newcommand*\Wrappedcontinuationindent {3ex }
+        \newcommand*\Wrappedafterbreak {\kern\Wrappedcontinuationindent\copy\Wrappedcontinuationbox}
+        % Take advantage of the already applied Pygments mark-up to insert
+        % potential linebreaks for TeX processing.
+        %        {, <, #, %, $, ' and ": go to next line.
+        %        _, }, ^, &, >, - and ~: stay at end of broken line.
+        % Use of \textquotesingle for straight quote.
+        \newcommand*\Wrappedbreaksatspecials {%
+            \def\PYGZus{\discretionary{\char`\_}{\Wrappedafterbreak}{\char`\_}}%
+            \def\PYGZob{\discretionary{}{\Wrappedafterbreak\char`\{}{\char`\{}}%
+            \def\PYGZcb{\discretionary{\char`\}}{\Wrappedafterbreak}{\char`\}}}%
+            \def\PYGZca{\discretionary{\char`\^}{\Wrappedafterbreak}{\char`\^}}%
+            \def\PYGZam{\discretionary{\char`\&}{\Wrappedafterbreak}{\char`\&}}%
+            \def\PYGZlt{\discretionary{}{\Wrappedafterbreak\char`\<}{\char`\<}}%
+            \def\PYGZgt{\discretionary{\char`\>}{\Wrappedafterbreak}{\char`\>}}%
+            \def\PYGZsh{\discretionary{}{\Wrappedafterbreak\char`\#}{\char`\#}}%
+            \def\PYGZpc{\discretionary{}{\Wrappedafterbreak\char`\%}{\char`\%}}%
+            \def\PYGZdl{\discretionary{}{\Wrappedafterbreak\char`\$}{\char`\$}}%
+            \def\PYGZhy{\discretionary{\char`\-}{\Wrappedafterbreak}{\char`\-}}%
+            \def\PYGZsq{\discretionary{}{\Wrappedafterbreak\textquotesingle}{\textquotesingle}}%
+            \def\PYGZdq{\discretionary{}{\Wrappedafterbreak\char`\"}{\char`\"}}%
+            \def\PYGZti{\discretionary{\char`\~}{\Wrappedafterbreak}{\char`\~}}%
+        }
+        % Some characters . , ; ? ! / are not pygmentized.
+        % This macro makes them "active" and they will insert potential linebreaks
+        \newcommand*\Wrappedbreaksatpunct {%
+            \lccode`\~`\.\lowercase{\def~}{\discretionary{\hbox{\char`\.}}{\Wrappedafterbreak}{\hbox{\char`\.}}}%
+            \lccode`\~`\,\lowercase{\def~}{\discretionary{\hbox{\char`\,}}{\Wrappedafterbreak}{\hbox{\char`\,}}}%
+            \lccode`\~`\;\lowercase{\def~}{\discretionary{\hbox{\char`\;}}{\Wrappedafterbreak}{\hbox{\char`\;}}}%
+            \lccode`\~`\:\lowercase{\def~}{\discretionary{\hbox{\char`\:}}{\Wrappedafterbreak}{\hbox{\char`\:}}}%
+            \lccode`\~`\?\lowercase{\def~}{\discretionary{\hbox{\char`\?}}{\Wrappedafterbreak}{\hbox{\char`\?}}}%
+            \lccode`\~`\!\lowercase{\def~}{\discretionary{\hbox{\char`\!}}{\Wrappedafterbreak}{\hbox{\char`\!}}}%
+            \lccode`\~`\/\lowercase{\def~}{\discretionary{\hbox{\char`\/}}{\Wrappedafterbreak}{\hbox{\char`\/}}}%
+            \catcode`\.\active
+            \catcode`\,\active
+            \catcode`\;\active
+            \catcode`\:\active
+            \catcode`\?\active
+            \catcode`\!\active
+            \catcode`\/\active
+            \lccode`\~`\~
+        }
+    \makeatother
+
+    \let\OriginalVerbatim=\Verbatim
+    \makeatletter
+    \renewcommand{\Verbatim}[1][1]{%
+        %\parskip\z@skip
+        \sbox\Wrappedcontinuationbox {\Wrappedcontinuationsymbol}%
+        \sbox\Wrappedvisiblespacebox {\FV@SetupFont\Wrappedvisiblespace}%
+        \def\FancyVerbFormatLine ##1{\hsize\linewidth
+            \vtop{\raggedright\hyphenpenalty\z@\exhyphenpenalty\z@
+                \doublehyphendemerits\z@\finalhyphendemerits\z@
+                \strut ##1\strut}%
+        }%
+        % If the linebreak is at a space, the latter will be displayed as visible
+        % space at end of first line, and a continuation symbol starts next line.
+        % Stretch/shrink are however usually zero for typewriter font.
+        \def\FV@Space {%
+            \nobreak\hskip\z@ plus\fontdimen3\font minus\fontdimen4\font
+            \discretionary{\copy\Wrappedvisiblespacebox}{\Wrappedafterbreak}
+            {\kern\fontdimen2\font}%
+        }%
+
+        % Allow breaks at special characters using \PYG... macros.
+        \Wrappedbreaksatspecials
+        % Breaks at punctuation characters . , ; ? ! and / need catcode=\active
+        \OriginalVerbatim[#1,codes*=\Wrappedbreaksatpunct]%
+    }
+    \makeatother
+
+    % Exact colors from NB
+    \definecolor{incolor}{HTML}{303F9F}
+    \definecolor{outcolor}{HTML}{D84315}
+    \definecolor{cellborder}{HTML}{CFCFCF}
+    \definecolor{cellbackground}{HTML}{F7F7F7}
+
+    % prompt
+    \makeatletter
+    \newcommand{\boxspacing}{\kern\kvtcb@left@rule\kern\kvtcb@boxsep}
+    \makeatother
+    \newcommand{\prompt}[4]{
+        {\ttfamily\llap{{\color{#2}[#3]:\hspace{3pt}#4}}\vspace{-\baselineskip}}
+    }
+    
+
+    
+    % Prevent overflowing lines due to hard-to-break entities
+    \sloppy
+    % Setup hyperref package
+    \hypersetup{
+      breaklinks=true,  % so long urls are correctly broken across lines
+      colorlinks=true,
+      urlcolor=urlcolor,
+      linkcolor=linkcolor,
+      citecolor=citecolor,
+      }
+    % Slightly bigger margins than the latex defaults
+    
+    \geometry{verbose,tmargin=1in,bmargin=1in,lmargin=1in,rmargin=1in}
+    
+    
+
+\begin{document}
+    
+    \maketitle
+    
+    
+
+    
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{1}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{scipy}\PY{n+nn}{.}\PY{n+nn}{io}
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+\PY{k+kn}{import} \PY{n+nn}{pandas} \PY{k}{as} \PY{n+nn}{pd}
+\PY{k+kn}{import} \PY{n+nn}{time}
+\PY{k+kn}{import} \PY{n+nn}{warnings}
+\PY{k+kn}{import} \PY{n+nn}{gc}
+\PY{k+kn}{from} \PY{n+nn}{pathlib} \PY{k+kn}{import} \PY{n}{Path}
+\PY{k+kn}{from} \PY{n+nn}{scipy}\PY{n+nn}{.}\PY{n+nn}{signal} \PY{k+kn}{import} \PY{n}{butter}\PY{p}{,} \PY{n}{sosfiltfilt}
+\PY{k+kn}{from} \PY{n+nn}{numpy}\PY{n+nn}{.}\PY{n+nn}{lib}\PY{n+nn}{.}\PY{n+nn}{stride\PYZus{}tricks} \PY{k+kn}{import} \PY{n}{sliding\PYZus{}window\PYZus{}view}
+\PY{k+kn}{from} \PY{n+nn}{tqdm}\PY{n+nn}{.}\PY{n+nn}{auto} \PY{k+kn}{import} \PY{n}{tqdm}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} SKLEARN (CPU) \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{preprocessing} \PY{k+kn}{import} \PY{n}{StandardScaler} \PY{k}{as} \PY{n}{CPU\PYZus{}Scaler}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{pipeline} \PY{k+kn}{import} \PY{n}{Pipeline}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{discriminant\PYZus{}analysis} \PY{k+kn}{import} \PY{n}{LinearDiscriminantAnalysis}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{svm} \PY{k+kn}{import} \PY{n}{LinearSVC}\PY{p}{,} \PY{n}{SVC}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{neighbors} \PY{k+kn}{import} \PY{n}{KNeighborsClassifier}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{neural\PYZus{}network} \PY{k+kn}{import} \PY{n}{MLPClassifier}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{metrics} \PY{k+kn}{import} \PY{n}{accuracy\PYZus{}score}
+\PY{k+kn}{from} \PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{exceptions} \PY{k+kn}{import} \PY{n}{ConvergenceWarning}
+
+\PY{c+c1}{\PYZsh{} Suppress known warnings}
+\PY{n}{warnings}\PY{o}{.}\PY{n}{filterwarnings}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ignore}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{category}\PY{o}{=}\PY{n+ne}{UserWarning}\PY{p}{)}
+\PY{n}{warnings}\PY{o}{.}\PY{n}{filterwarnings}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ignore}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{category}\PY{o}{=}\PY{n}{ConvergenceWarning}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🚀 Local CPU\PYZhy{}Only Benchmark Script (LEAN, Memory\PYZhy{}Safe) \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} Benchmarking MAV, VAR, WL only. \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}}
+\PY{c+c1}{\PYZsh{} STEP 1: DEFINE THE **LEAN, MEMORY\PYZhy{}SAFE** BENCHMARK FUNCTION}
+\PY{c+c1}{\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}}
+\PY{k}{def} \PY{n+nf}{run\PYZus{}cpu\PYZus{}benchmark\PYZus{}lean}\PY{p}{(}\PY{n}{subject\PYZus{}id}\PY{p}{)}\PY{p}{:}
+    \PY{l+s+sd}{\PYZdq{}\PYZdq{}\PYZdq{}}
+\PY{l+s+sd}{    Processes one file at a time, extracting ONLY MAV/VAR/WL.}
+\PY{l+s+sd}{    This avoids OOM errors on 8GB RAM.}
+\PY{l+s+sd}{    \PYZdq{}\PYZdq{}\PYZdq{}}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} Processing Subject: }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    
+    \PY{n}{base\PYZus{}dir} \PY{o}{=} \PY{n}{Path}\PY{o}{.}\PY{n}{home}\PY{p}{(}\PY{p}{)} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Documents}\PY{l+s+s2}{\PYZdq{}} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mini}\PY{l+s+s2}{\PYZdq{}} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{dataset}\PY{l+s+s2}{\PYZdq{}}
+    \PY{n}{subject\PYZus{}dir} \PY{o}{=} \PY{n}{base\PYZus{}dir} \PY{o}{/} \PY{n}{subject\PYZus{}id}
+    \PY{n}{subject\PYZus{}upper} \PY{o}{=} \PY{n}{subject\PYZus{}id}\PY{o}{.}\PY{n}{upper}\PY{p}{(}\PY{p}{)}
+    \PY{n}{files\PYZus{}to\PYZus{}load} \PY{o}{=} \PY{p}{[}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}upper}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{\PYZus{}A1\PYZus{}E1.mat}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}upper}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{\PYZus{}A1\PYZus{}E2.mat}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}upper}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{\PYZus{}A1\PYZus{}E3.mat}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+    
+    \PY{n}{all\PYZus{}mav}\PY{p}{,} \PY{n}{all\PYZus{}var}\PY{p}{,} \PY{n}{all\PYZus{}wl} \PY{o}{=} \PY{p}{[}\PY{p}{]}\PY{p}{,} \PY{p}{[}\PY{p}{]}\PY{p}{,} \PY{p}{[}\PY{p}{]}
+    \PY{n}{all\PYZus{}labels}\PY{p}{,} \PY{n}{all\PYZus{}repetitions} \PY{o}{=} \PY{p}{[}\PY{p}{]}\PY{p}{,} \PY{p}{[}\PY{p}{]}
+
+    \PY{c+c1}{\PYZsh{} print(\PYZdq{}  1. Starting Chunk\PYZhy{}wise Processing...\PYZdq{}) \PYZsh{} Too noisy}
+    \PY{k}{for} \PY{n}{file\PYZus{}name} \PY{o+ow}{in} \PY{n}{files\PYZus{}to\PYZus{}load}\PY{p}{:}
+        \PY{n}{file\PYZus{}path} \PY{o}{=} \PY{n}{subject\PYZus{}dir} \PY{o}{/} \PY{n}{file\PYZus{}name}
+        \PY{k}{if} \PY{o+ow}{not} \PY{n}{file\PYZus{}path}\PY{o}{.}\PY{n}{is\PYZus{}file}\PY{p}{(}\PY{p}{)}\PY{p}{:} 
+            \PY{k}{continue}
+        
+        \PY{n}{mat} \PY{o}{=} \PY{n}{scipy}\PY{o}{.}\PY{n}{io}\PY{o}{.}\PY{n}{loadmat}\PY{p}{(}\PY{n}{file\PYZus{}path}\PY{p}{)}
+        \PY{n}{required\PYZus{}keys} \PY{o}{=} \PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{emg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{restimulus}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{repetition}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+        \PY{k}{if} \PY{o+ow}{not} \PY{n+nb}{all}\PY{p}{(}\PY{n}{key} \PY{o+ow}{in} \PY{n}{mat} \PY{k}{for} \PY{n}{key} \PY{o+ow}{in} \PY{n}{required\PYZus{}keys}\PY{p}{)}\PY{p}{:} \PY{k}{continue}
+        
+        \PY{n}{emg\PYZus{}data} \PY{o}{=} \PY{n}{mat}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{emg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+        \PY{n}{labels\PYZus{}chunk} \PY{o}{=} \PY{n}{mat}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{restimulus}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+        \PY{n}{repetitions\PYZus{}chunk} \PY{o}{=} \PY{n}{mat}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{repetition}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+        
+        \PY{n}{FS}\PY{p}{,} \PY{n}{CUTOFF}\PY{p}{,} \PY{n}{ORDER} \PY{o}{=} \PY{l+m+mi}{100}\PY{p}{,} \PY{l+m+mi}{5}\PY{p}{,} \PY{l+m+mi}{2}
+        \PY{n}{sos} \PY{o}{=} \PY{n}{butter}\PY{p}{(}\PY{n}{ORDER}\PY{p}{,} \PY{n}{CUTOFF}\PY{p}{,} \PY{n}{btype}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{low}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{fs}\PY{o}{=}\PY{n}{FS}\PY{p}{,} \PY{n}{output}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{sos}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+        \PY{n}{filtered\PYZus{}emg\PYZus{}data} \PY{o}{=} \PY{n}{sosfiltfilt}\PY{p}{(}\PY{n}{sos}\PY{p}{,} \PY{n}{emg\PYZus{}data}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{0}\PY{p}{)}
+
+        \PY{n}{WIN\PYZus{}LEN\PYZus{}MS}\PY{p}{,} \PY{n}{WIN\PYZus{}STRIDE\PYZus{}MS} \PY{o}{=} \PY{l+m+mi}{400}\PY{p}{,} \PY{l+m+mi}{10}
+        \PY{n}{win\PYZus{}length}\PY{p}{,} \PY{n}{win\PYZus{}stride} \PY{o}{=} \PY{n+nb}{int}\PY{p}{(}\PY{n}{FS} \PY{o}{*} \PY{p}{(}\PY{n}{WIN\PYZus{}LEN\PYZus{}MS} \PY{o}{/} \PY{l+m+mi}{1000}\PY{p}{)}\PY{p}{)}\PY{p}{,} \PY{n+nb}{int}\PY{p}{(}\PY{n}{FS} \PY{o}{*} \PY{p}{(}\PY{n}{WIN\PYZus{}STRIDE\PYZus{}MS} \PY{o}{/} \PY{l+m+mi}{1000}\PY{p}{)}\PY{p}{)}
+        \PY{k}{if} \PY{n}{filtered\PYZus{}emg\PYZus{}data}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]} \PY{o}{\PYZlt{}} \PY{n}{win\PYZus{}length}\PY{p}{:} \PY{k}{continue}
+        
+        \PY{n}{windows\PYZus{}np} \PY{o}{=} \PY{n}{sliding\PYZus{}window\PYZus{}view}\PY{p}{(}\PY{n}{filtered\PYZus{}emg\PYZus{}data}\PY{p}{,} \PY{n}{window\PYZus{}shape}\PY{o}{=}\PY{p}{(}\PY{n}{win\PYZus{}length}\PY{p}{,}\PY{p}{)}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{0}\PY{p}{)}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{win\PYZus{}stride}\PY{p}{]}
+        
+        \PY{n}{chunk\PYZus{}labels} \PY{o}{=} \PY{n}{labels\PYZus{}chunk}\PY{p}{[}\PY{n}{win\PYZus{}length} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{:}\PY{p}{]}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{win\PYZus{}stride}\PY{p}{]}\PY{o}{.}\PY{n}{squeeze}\PY{p}{(}\PY{p}{)}
+        \PY{n}{chunk\PYZus{}repetitions} \PY{o}{=} \PY{n}{repetitions\PYZus{}chunk}\PY{p}{[}\PY{n}{win\PYZus{}length} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{:}\PY{p}{]}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{win\PYZus{}stride}\PY{p}{]}\PY{o}{.}\PY{n}{squeeze}\PY{p}{(}\PY{p}{)}
+        
+        \PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 1.3 Extract Features (Chunk) \PYZhy{}\PYZhy{}\PYZhy{}}
+        \PY{n}{all\PYZus{}mav}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{mean}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{abs}\PY{p}{(}\PY{n}{windows\PYZus{}np}\PY{p}{)}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{)}\PY{p}{)}
+        \PY{n}{all\PYZus{}var}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{var}\PY{p}{(}\PY{n}{windows\PYZus{}np}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{)}\PY{p}{)}
+        \PY{n}{all\PYZus{}wl}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{sum}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{abs}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{diff}\PY{p}{(}\PY{n}{windows\PYZus{}np}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{)}\PY{p}{)}\PY{p}{,} \PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{)}\PY{p}{)}
+        
+        \PY{n}{all\PYZus{}labels}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{chunk\PYZus{}labels}\PY{p}{)}
+        \PY{n}{all\PYZus{}repetitions}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{chunk\PYZus{}repetitions}\PY{p}{)}
+        
+        \PY{k}{del} \PY{n}{mat}\PY{p}{,} \PY{n}{emg\PYZus{}data}\PY{p}{,} \PY{n}{labels\PYZus{}chunk}\PY{p}{,} \PY{n}{repetitions\PYZus{}chunk}\PY{p}{,} \PY{n}{filtered\PYZus{}emg\PYZus{}data}\PY{p}{,} \PY{n}{windows\PYZus{}np}
+        \PY{n}{gc}\PY{o}{.}\PY{n}{collect}\PY{p}{(}\PY{p}{)}
+
+    \PY{k}{if} \PY{o+ow}{not} \PY{n}{all\PYZus{}labels}\PY{p}{:}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  ❌ [ERROR] No valid data loaded for }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{k}{return} \PY{k+kc}{None}
+        
+    \PY{c+c1}{\PYZsh{} print(\PYZdq{}  2. Combining all processed chunks...\PYZdq{})}
+    \PY{n}{feature\PYZus{}sets} \PY{o}{=} \PY{p}{\PYZob{}}
+        \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{MAV (10)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{np}\PY{o}{.}\PY{n}{vstack}\PY{p}{(}\PY{n}{all\PYZus{}mav}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{VAR (10)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{np}\PY{o}{.}\PY{n}{vstack}\PY{p}{(}\PY{n}{all\PYZus{}var}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{WL (10)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{np}\PY{o}{.}\PY{n}{vstack}\PY{p}{(}\PY{n}{all\PYZus{}wl}\PY{p}{)}\PY{p}{,}
+    \PY{p}{\PYZcb{}}
+    \PY{n}{labels} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{concatenate}\PY{p}{(}\PY{n}{all\PYZus{}labels}\PY{p}{)}
+    \PY{n}{repetitions} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{concatenate}\PY{p}{(}\PY{n}{all\PYZus{}repetitions}\PY{p}{)}
+    \PY{c+c1}{\PYZsh{} print(\PYZdq{}  \PYZhy{}\PYZgt{} All features and labels combined.\PYZdq{})}
+
+    \PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 3. Define Classifiers \PYZam{} Splits \PYZhy{}\PYZhy{}\PYZhy{}}
+    \PY{n}{cpu\PYZus{}pipelines} \PY{o}{=} \PY{p}{\PYZob{}}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{LDA}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{LinearDiscriminantAnalysis}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{]}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Linear SVM}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{CPU\PYZus{}Scaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,} 
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{LinearSVC}\PY{p}{(}\PY{n}{dual}\PY{o}{=}\PY{k+kc}{False}\PY{p}{,} \PY{n}{random\PYZus{}state}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{,} \PY{n}{max\PYZus{}iter}\PY{o}{=}\PY{l+m+mi}{5000}\PY{p}{)}\PY{p}{)}
+        \PY{p}{]}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{k\PYZhy{}NN (CPU)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{CPU\PYZus{}Scaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,}
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{KNeighborsClassifier}\PY{p}{(}\PY{n}{n\PYZus{}neighbors}\PY{o}{=}\PY{l+m+mi}{5}\PY{p}{,} \PY{n}{n\PYZus{}jobs}\PY{o}{=}\PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{p}{)}\PY{p}{)} \PY{c+c1}{\PYZsh{} n\PYZus{}jobs=\PYZhy{}1 uses all CPU cores}
+        \PY{p}{]}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{RBF SVM (CPU)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{CPU\PYZus{}Scaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,}
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{SVC}\PY{p}{(}\PY{n}{kernel}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{rbf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{gamma}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{auto}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{random\PYZus{}state}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{)}\PY{p}{)} \PY{c+c1}{\PYZsh{} This will be slow}
+        \PY{p}{]}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{MLP (sklearn)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{Pipeline}\PY{p}{(}\PY{p}{[}
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{scaler}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{CPU\PYZus{}Scaler}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,} 
+            \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{clf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{MLPClassifier}\PY{p}{(}\PY{n}{hidden\PYZus{}layer\PYZus{}sizes}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{100}\PY{p}{,}\PY{p}{)}\PY{p}{,} \PY{n}{max\PYZus{}iter}\PY{o}{=}\PY{l+m+mi}{500}\PY{p}{,} 
+                                  \PY{n}{random\PYZus{}state}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{,} \PY{n}{early\PYZus{}stopping}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}\PY{p}{)}
+        \PY{p}{]}\PY{p}{)}
+    \PY{p}{\PYZcb{}}
+    
+    \PY{n}{train\PYZus{}reps} \PY{o}{=} \PY{p}{[}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{3}\PY{p}{,} \PY{l+m+mi}{4}\PY{p}{,} \PY{l+m+mi}{5}\PY{p}{,} \PY{l+m+mi}{9}\PY{p}{]}\PY{p}{;} \PY{n}{test\PYZus{}reps} \PY{o}{=} \PY{p}{[}\PY{l+m+mi}{2}\PY{p}{,} \PY{l+m+mi}{6}\PY{p}{,} \PY{l+m+mi}{7}\PY{p}{,} \PY{l+m+mi}{8}\PY{p}{,} \PY{l+m+mi}{10}\PY{p}{]}
+    \PY{n}{SUBSAMPLE\PYZus{}FACTOR} \PY{o}{=} \PY{l+m+mi}{10}
+    \PY{n}{results} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  3. Classifiers Defined. Starting benchmark loop...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 4. Run Benchmark Loop (Lean) \PYZhy{}\PYZhy{}\PYZhy{}}
+    \PY{k}{for} \PY{n}{feat\PYZus{}name}\PY{p}{,} \PY{n}{X\PYZus{}full} \PY{o+ow}{in} \PY{n}{feature\PYZus{}sets}\PY{o}{.}\PY{n}{items}\PY{p}{(}\PY{p}{)}\PY{p}{:}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{  \PYZhy{}\PYZhy{}\PYZhy{} Testing Feature: }\PY{l+s+si}{\PYZob{}}\PY{n}{feat\PYZus{}name}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{n}{train\PYZus{}mask} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{isin}\PY{p}{(}\PY{n}{repetitions}\PY{p}{,} \PY{n}{train\PYZus{}reps}\PY{p}{)}
+        \PY{n}{test\PYZus{}mask} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{isin}\PY{p}{(}\PY{n}{repetitions}\PY{p}{,} \PY{n}{test\PYZus{}reps}\PY{p}{)}
+        
+        \PY{n}{X\PYZus{}train\PYZus{}full}\PY{p}{,} \PY{n}{y\PYZus{}train\PYZus{}full} \PY{o}{=} \PY{n}{X\PYZus{}full}\PY{p}{[}\PY{n}{train\PYZus{}mask}\PY{p}{]}\PY{p}{,} \PY{n}{labels}\PY{p}{[}\PY{n}{train\PYZus{}mask}\PY{p}{]}
+        \PY{n}{X\PYZus{}test\PYZus{}np}\PY{p}{,} \PY{n}{y\PYZus{}test\PYZus{}np} \PY{o}{=} \PY{n}{X\PYZus{}full}\PY{p}{[}\PY{n}{test\PYZus{}mask}\PY{p}{]}\PY{p}{,} \PY{n}{labels}\PY{p}{[}\PY{n}{test\PYZus{}mask}\PY{p}{]}
+        
+        \PY{k}{if} \PY{n}{X\PYZus{}test\PYZus{}np}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]} \PY{o}{==} \PY{l+m+mi}{0}\PY{p}{:} \PY{k}{continue}
+            
+        \PY{n}{X\PYZus{}train\PYZus{}sub} \PY{o}{=} \PY{n}{X\PYZus{}train\PYZus{}full}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{SUBSAMPLE\PYZus{}FACTOR}\PY{p}{]}
+        \PY{n}{y\PYZus{}train\PYZus{}sub} \PY{o}{=} \PY{n}{y\PYZus{}train\PYZus{}full}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{n}{SUBSAMPLE\PYZus{}FACTOR}\PY{p}{]}
+        
+        \PY{k}{for} \PY{n}{clf\PYZus{}name}\PY{p}{,} \PY{n}{pipeline} \PY{o+ow}{in} \PY{n}{tqdm}\PY{p}{(}\PY{n}{cpu\PYZus{}pipelines}\PY{o}{.}\PY{n}{items}\PY{p}{(}\PY{p}{)}\PY{p}{,} \PY{n}{desc}\PY{o}{=}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{    }\PY{l+s+si}{\PYZob{}}\PY{n}{feat\PYZus{}name}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{leave}\PY{o}{=}\PY{k+kc}{False}\PY{p}{,} \PY{n}{bar\PYZus{}format}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{\PYZob{}l\PYZus{}bar\PYZcb{}}\PY{l+s+si}{\PYZob{}bar:10\PYZcb{}}\PY{l+s+si}{\PYZob{}r\PYZus{}bar\PYZcb{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{:}
+            \PY{k}{try}\PY{p}{:}
+                \PY{n}{start\PYZus{}train} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+                \PY{n}{pipeline}\PY{o}{.}\PY{n}{fit}\PY{p}{(}\PY{n}{X\PYZus{}train\PYZus{}sub}\PY{p}{,} \PY{n}{y\PYZus{}train\PYZus{}sub}\PY{p}{)}
+                \PY{n}{end\PYZus{}train} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+                
+                \PY{n}{start\PYZus{}pred} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+                \PY{n}{y\PYZus{}pred} \PY{o}{=} \PY{n}{pipeline}\PY{o}{.}\PY{n}{predict}\PY{p}{(}\PY{n}{X\PYZus{}test\PYZus{}np}\PY{p}{)}
+                \PY{n}{end\PYZus{}pred} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+                
+                \PY{n}{acc} \PY{o}{=} \PY{n}{accuracy\PYZus{}score}\PY{p}{(}\PY{n}{y\PYZus{}test\PYZus{}np}\PY{p}{,} \PY{n}{y\PYZus{}pred}\PY{p}{)}
+                \PY{n}{results}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Subject}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{subject\PYZus{}id}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Feature}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{feat\PYZus{}name}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Classifier}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{clf\PYZus{}name}\PY{p}{,}
+                                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Train Time (s)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{round}\PY{p}{(}\PY{n}{end\PYZus{}train} \PY{o}{\PYZhy{}} \PY{n}{start\PYZus{}train}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}\PY{p}{,}
+                                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pred. Time (s)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{round}\PY{p}{(}\PY{n}{end\PYZus{}pred} \PY{o}{\PYZhy{}} \PY{n}{start\PYZus{}pred}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}\PY{p}{,}
+                                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Accuracy (}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{round}\PY{p}{(}\PY{n}{acc} \PY{o}{*} \PY{l+m+mi}{100}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}\PY{p}{\PYZcb{}}\PY{p}{)}
+            \PY{k}{except} \PY{n+ne}{Exception} \PY{k}{as} \PY{n}{e}\PY{p}{:}
+                \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{    ❌ [ERROR] Model }\PY{l+s+si}{\PYZob{}}\PY{n}{clf\PYZus{}name}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ failed for }\PY{l+s+si}{\PYZob{}}\PY{n}{feat\PYZus{}name}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{. }\PY{l+s+si}{\PYZob{}}\PY{n}{e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+                \PY{n}{results}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Subject}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{subject\PYZus{}id}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Feature}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{feat\PYZus{}name}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Classifier}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{clf\PYZus{}name}\PY{p}{,}
+                                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Train Time (s)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pred. Time (s)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Accuracy (}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{p}{\PYZcb{}}\PY{p}{)}
+
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  \PYZhy{}\PYZhy{}\PYZhy{} Finished Benchmark for }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{k}{return} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}\PY{n}{results}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}}
+\PY{c+c1}{\PYZsh{} STEP 3: RUN THE 27\PYZhy{}SUBJECT LOOP (LEAN, CPU\PYZhy{}ONLY)}
+\PY{c+c1}{\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}\PYZsh{}}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🚀🚀🚀 STARTING **CPU\PYZhy{}ONLY** 27\PYZhy{}SUBJECT BENCHMARK (LEAN) 🚀🚀🚀 \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Reading data from local disk.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Benchmarking MAV, VAR, and WL features ONLY.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Estimated Time: \PYZti{}2\PYZhy{}3 hours}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{subject\PYZus{}list} \PY{o}{=} \PY{p}{[}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{s}\PY{l+s+si}{\PYZob{}}\PY{n}{i}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}} \PY{k}{for} \PY{n}{i} \PY{o+ow}{in} \PY{n+nb}{range}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{28}\PY{p}{)}\PY{p}{]}
+\PY{n}{all\PYZus{}results} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+\PY{n}{total\PYZus{}start\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+
+\PY{k}{for} \PY{n}{subject\PYZus{}id} \PY{o+ow}{in} \PY{n}{tqdm}\PY{p}{(}\PY{n}{subject\PYZus{}list}\PY{p}{,} \PY{n}{desc}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Total Benchmark Progress}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{:}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{===========================================================}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} Processing Subject: }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{===========================================================}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n}{subject\PYZus{}start\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+    
+    \PY{k}{try}\PY{p}{:}
+        \PY{n}{subject\PYZus{}results\PYZus{}df} \PY{o}{=} \PY{n}{run\PYZus{}cpu\PYZus{}benchmark\PYZus{}lean}\PY{p}{(}\PY{n}{subject\PYZus{}id}\PY{p}{)}
+        
+        \PY{k}{if} \PY{n}{subject\PYZus{}results\PYZus{}df} \PY{o+ow}{is} \PY{o+ow}{not} \PY{k+kc}{None}\PY{p}{:}
+            \PY{n}{all\PYZus{}results}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{subject\PYZus{}results\PYZus{}df}\PY{p}{)}
+            \PY{n}{subject\PYZus{}end\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+            \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ Finished }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ in }\PY{l+s+si}{\PYZob{}}\PY{p}{(}\PY{n}{subject\PYZus{}end\PYZus{}time} \PY{o}{\PYZhy{}} \PY{n}{subject\PYZus{}start\PYZus{}time}\PY{p}{)}\PY{o}{/}\PY{l+m+mi}{60}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ minutes.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{k}{else}\PY{p}{:}
+            \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{⚠️ Skipped }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ due to errors.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+            
+    \PY{k}{except} \PY{n+ne}{Exception} \PY{k}{as} \PY{n}{e}\PY{p}{:}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{❌ [FATAL ERROR] Pipeline failed for }\PY{l+s+si}{\PYZob{}}\PY{n}{subject\PYZus{}id}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{: }\PY{l+s+si}{\PYZob{}}\PY{n}{e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{n}{gc}\PY{o}{.}\PY{n}{collect}\PY{p}{(}\PY{p}{)}
+        \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Moving to the next subject...}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{k}{continue}
+
+\PY{n}{total\PYZus{}end\PYZus{}time} \PY{o}{=} \PY{n}{time}\PY{o}{.}\PY{n}{time}\PY{p}{(}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 🏆🏆🏆 FULL BENCHMARK COMPLETE 🏆🏆🏆 \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Total Execution Time: }\PY{l+s+si}{\PYZob{}}\PY{p}{(}\PY{n}{total\PYZus{}end\PYZus{}time} \PY{o}{\PYZhy{}} \PY{n}{total\PYZus{}start\PYZus{}time}\PY{p}{)}\PY{o}{/}\PY{l+m+mi}{3600}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ hours.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 4. Create Final DataFrame \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{k}{if} \PY{o+ow}{not} \PY{n}{all\PYZus{}results}\PY{p}{:}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{No results were generated. Exiting.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{k}{else}\PY{p}{:}
+    \PY{n}{final\PYZus{}results\PYZus{}df} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{concat}\PY{p}{(}\PY{n}{all\PYZus{}results}\PY{p}{,} \PY{n}{ignore\PYZus{}index}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
+    
+    \PY{n}{results\PYZus{}file\PYZus{}path} \PY{o}{=} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{lean\PYZus{}cpu\PYZus{}benchmark\PYZus{}results\PYZus{}27\PYZus{}subjects.csv}\PY{l+s+s2}{\PYZdq{}}
+    \PY{n}{final\PYZus{}results\PYZus{}df}\PY{o}{.}\PY{n}{to\PYZus{}csv}\PY{p}{(}\PY{n}{results\PYZus{}file\PYZus{}path}\PY{p}{,} \PY{n}{index}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ All results saved to: }\PY{l+s+si}{\PYZob{}}\PY{n}{results\PYZus{}file\PYZus{}path}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 📊 Final Accuracy Summary (Averaged Across All 27 Subjects) \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    
+    \PY{n}{summary\PYZus{}table} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{pivot\PYZus{}table}\PY{p}{(}\PY{n}{final\PYZus{}results\PYZus{}df}\PY{p}{,}
+                                   \PY{n}{values}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Accuracy (}\PY{l+s+s1}{\PYZpc{}}\PY{l+s+s1}{)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} 
+                                   \PY{n}{index}\PY{o}{=}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Feature}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+                                   \PY{n}{columns}\PY{o}{=}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Classifier}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+                                   \PY{n}{aggfunc}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{mean}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+    
+    \PY{n}{summary\PYZus{}table}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Overall Mean}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]} \PY{o}{=} \PY{n}{summary\PYZus{}table}\PY{o}{.}\PY{n}{mean}\PY{p}{(}\PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{1}\PY{p}{)}
+    \PY{n}{summary\PYZus{}table} \PY{o}{=} \PY{n}{summary\PYZus{}table}\PY{o}{.}\PY{n}{sort\PYZus{}values}\PY{p}{(}\PY{n}{by}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Overall Mean}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ascending}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{n}{summary\PYZus{}table}\PY{o}{.}\PY{n}{to\PYZus{}markdown}\PY{p}{(}\PY{n}{floatfmt}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{.2f}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+/home/user/.local/lib/python3.10/site-packages/tqdm/auto.py:21: TqdmWarning:
+IProgress not found. Please update jupyter and ipywidgets. See
+https://ipywidgets.readthedocs.io/en/stable/user\_install.html
+  from .autonotebook import tqdm as notebook\_tqdm
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+--- 🚀 Local CPU-Only Benchmark Script (LEAN, Memory-Safe) ---
+--- Benchmarking MAV, VAR, WL only. ---
+--------------------------------------------------
+
+--- 🚀🚀🚀 STARTING **CPU-ONLY** 27-SUBJECT BENCHMARK (LEAN) 🚀🚀🚀 ---
+Reading data from local disk.
+Benchmarking MAV, VAR, and WL features ONLY.
+Estimated Time: \textasciitilde{}2-3 hours
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Total Benchmark Progress:   0\%|                          | 0/27 [00:00<?, ?it/s]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+===========================================================
+--- Processing Subject: s1 ---
+===========================================================
+--- Processing Subject: s1 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  3.89it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.20s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:17<00:28, 28.11s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:23<00:00, 20.49s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  20\%|██        | 1/5 [00:00<00:00,  7.51it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.79it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:06<00:05,  2.98s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:27<00:33, 33.53s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:30<00:00, 22.59s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  20\%|██        | 1/5 [00:00<00:00,  7.12it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  3.65it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:05,  2.89s/it]
+    WL (10):  80\%|████████  | 4/5 [01:21<00:31, 31.47s/it]
+    WL (10): 100\%|██████████| 5/5 [01:27<00:00, 22.12s/it]
+Total Benchmark Progress:   4\%|▌              | 1/27 [04:23<1:54:21, 263.90s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s1 ---
+✅ Finished s1 in 4.40 minutes.
+
+===========================================================
+--- Processing Subject: s2 ---
+===========================================================
+--- Processing Subject: s2 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  4.00it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.04s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:17<00:28, 28.44s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:24<00:00, 20.80s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:00,  3.13it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:06<00:05,  2.75s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:29<00:32, 32.54s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:33<00:00, 22.49s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  20\%|██        | 1/5 [00:00<00:00,  9.31it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  3.81it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:05,  2.69s/it]
+    WL (10):  80\%|████████  | 4/5 [01:28<00:33, 33.98s/it]
+    WL (10): 100\%|██████████| 5/5 [01:32<00:00, 23.20s/it]
+Total Benchmark Progress:   7\%|█              | 2/27 [08:56<1:51:59, 268.80s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s2 ---
+✅ Finished s2 in 4.54 minutes.
+
+===========================================================
+--- Processing Subject: s3 ---
+===========================================================
+--- Processing Subject: s3 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  3.85it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:04<00:03,  1.92s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:23<00:30, 30.70s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:33<00:00, 23.41s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:00,  3.03it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:06<00:05,  2.61s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:35<00:34, 34.89s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:42<00:00, 25.16s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  20\%|██        | 1/5 [00:00<00:00,  9.56it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  3.73it/s]
+    WL (10):  60\%|██████    | 3/5 [00:07<00:06,  3.17s/it]
+    WL (10):  80\%|████████  | 4/5 [01:30<00:34, 34.96s/it]
+    WL (10): 100\%|██████████| 5/5 [01:34<00:00, 23.69s/it]
+Total Benchmark Progress:  11\%|█▋             | 3/27 [13:49<1:51:58, 279.96s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s3 ---
+✅ Finished s3 in 4.89 minutes.
+
+===========================================================
+--- Processing Subject: s4 ---
+===========================================================
+--- Processing Subject: s4 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  4.23it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.42s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:30<00:33, 33.24s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:35<00:00, 23.26s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  20\%|██        | 1/5 [00:00<00:00,  8.19it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.64it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:06<00:06,  3.00s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:41<00:39, 39.03s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:44<00:00, 26.35s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  20\%|██        | 1/5 [00:00<00:00,  9.22it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  3.57it/s]
+    WL (10):  60\%|██████    | 3/5 [00:07<00:06,  3.18s/it]
+    WL (10):  80\%|████████  | 4/5 [01:36<00:37, 37.20s/it]
+    WL (10): 100\%|██████████| 5/5 [01:40<00:00, 25.22s/it]
+Total Benchmark Progress:  15\%|██▏            | 4/27 [18:52<1:50:53, 289.27s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s4 ---
+✅ Finished s4 in 5.06 minutes.
+
+===========================================================
+--- Processing Subject: s5 ---
+===========================================================
+--- Processing Subject: s5 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  4.00it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:07<00:05,  2.92s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:30<00:32, 32.99s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:37<00:00, 23.76s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  20\%|██        | 1/5 [00:00<00:00,  9.14it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.68it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:09<00:08,  4.09s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:42<00:39, 39.35s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:48<00:00, 27.14s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  5.03it/s]
+    WL (10):  60\%|██████    | 3/5 [00:08<00:07,  3.62s/it]
+    WL (10):  80\%|████████  | 4/5 [01:38<00:35, 35.61s/it]
+    WL (10): 100\%|██████████| 5/5 [01:45<00:00, 25.86s/it]
+Total Benchmark Progress:  19\%|██▊            | 5/27 [24:06<1:49:16, 298.04s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s5 ---
+✅ Finished s5 in 5.23 minutes.
+
+===========================================================
+--- Processing Subject: s6 ---
+===========================================================
+--- Processing Subject: s6 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  4.35it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.25s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:23<00:30, 30.41s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:30<00:00, 22.52s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  20\%|██        | 1/5 [00:00<00:00,  7.44it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.61it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:09<00:08,  4.02s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:42<00:39, 39.29s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:45<00:00, 26.41s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  20\%|██        | 1/5 [00:00<00:00,  8.26it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  3.86it/s]
+    WL (10):  60\%|██████    | 3/5 [00:08<00:07,  3.92s/it]
+    WL (10):  80\%|████████  | 4/5 [01:34<00:36, 36.37s/it]
+    WL (10): 100\%|██████████| 5/5 [01:42<00:00, 25.95s/it]
+Total Benchmark Progress:  22\%|███▎           | 6/27 [29:08<1:44:46, 299.36s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s6 ---
+✅ Finished s6 in 5.03 minutes.
+
+===========================================================
+--- Processing Subject: s7 ---
+===========================================================
+--- Processing Subject: s7 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  4.20it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.16s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:24<00:30, 30.91s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:30<00:00, 22.11s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:00,  3.11it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:07<00:06,  3.18s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:36<00:35, 35.00s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:39<00:00, 23.85s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  4.23it/s]
+    WL (10):  60\%|██████    | 3/5 [00:07<00:06,  3.09s/it]
+    WL (10):  80\%|████████  | 4/5 [01:32<00:33, 33.63s/it]
+    WL (10): 100\%|██████████| 5/5 [01:37<00:00, 23.53s/it]
+Total Benchmark Progress:  26\%|███▉           | 7/27 [33:57<1:38:40, 296.02s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s7 ---
+✅ Finished s7 in 4.82 minutes.
+
+===========================================================
+--- Processing Subject: s8 ---
+===========================================================
+--- Processing Subject: s8 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  4.27it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:04<00:03,  1.76s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:16<00:27, 27.98s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:20<00:00, 19.85s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:00,  3.40it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:05<00:04,  2.08s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:29<00:32, 32.75s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:35<00:00, 23.61s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  4.36it/s]
+    WL (10):  60\%|██████    | 3/5 [00:05<00:04,  2.43s/it]
+    WL (10):  80\%|████████  | 4/5 [01:23<00:30, 30.43s/it]
+    WL (10): 100\%|██████████| 5/5 [01:28<00:00, 21.46s/it]
+Total Benchmark Progress:  30\%|████▍          | 8/27 [38:25<1:30:52, 286.96s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s8 ---
+✅ Finished s8 in 4.46 minutes.
+
+===========================================================
+--- Processing Subject: s9 ---
+===========================================================
+--- Processing Subject: s9 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  4.07it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.35s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:25<00:31, 31.36s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:30<00:00, 22.12s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  20\%|██        | 1/5 [00:00<00:00,  9.86it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.56it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:07<00:06,  3.33s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:36<00:37, 37.16s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:40<00:00, 25.02s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  20\%|██        | 1/5 [00:00<00:00,  9.62it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  3.74it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:05,  2.74s/it]
+    WL (10):  80\%|████████  | 4/5 [01:31<00:35, 35.47s/it]
+    WL (10): 100\%|██████████| 5/5 [01:39<00:00, 25.36s/it]
+Total Benchmark Progress:  33\%|█████          | 9/27 [43:17<1:26:36, 288.72s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s9 ---
+✅ Finished s9 in 4.88 minutes.
+
+===========================================================
+--- Processing Subject: s10 ---
+===========================================================
+--- Processing Subject: s10 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  4.06it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:04<00:03,  1.87s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:22<00:30, 30.26s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:30<00:00, 22.46s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.94it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:06<00:04,  2.42s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:34<00:34, 34.68s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:39<00:00, 24.37s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  3.94it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:05,  2.53s/it]
+    WL (10):  80\%|████████  | 4/5 [01:30<00:33, 33.02s/it]
+    WL (10): 100\%|██████████| 5/5 [01:37<00:00, 24.10s/it]
+Total Benchmark Progress:  37\%|█████▏        | 10/27 [48:08<1:21:59, 289.37s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s10 ---
+✅ Finished s10 in 4.85 minutes.
+
+===========================================================
+--- Processing Subject: s11 ---
+===========================================================
+--- Processing Subject: s11 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  3.98it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.08s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:25<00:31, 31.24s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:31<00:00, 22.42s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  20\%|██        | 1/5 [00:00<00:00,  9.85it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.95it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:07<00:06,  3.12s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:38<00:37, 37.98s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:43<00:00, 25.99s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  4.89it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:05,  2.77s/it]
+    WL (10):  80\%|████████  | 4/5 [01:33<00:34, 34.22s/it]
+    WL (10): 100\%|██████████| 5/5 [01:38<00:00, 23.99s/it]
+Total Benchmark Progress:  41\%|█████▋        | 11/27 [53:04<1:17:41, 291.32s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s11 ---
+✅ Finished s11 in 4.93 minutes.
+
+===========================================================
+--- Processing Subject: s12 ---
+===========================================================
+--- Processing Subject: s12 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  3.80it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:04<00:03,  1.84s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:24<00:31, 31.09s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:35<00:00, 24.09s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:00,  3.31it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:06<00:04,  2.45s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:33<00:34, 34.32s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:38<00:00, 23.88s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  4.18it/s]
+    WL (10):  60\%|██████    | 3/5 [00:05<00:04,  2.21s/it]
+    WL (10):  80\%|████████  | 4/5 [01:31<00:33, 33.38s/it]
+    WL (10): 100\%|██████████| 5/5 [01:38<00:00, 24.18s/it]
+Total Benchmark Progress:  44\%|██████▏       | 12/27 [57:59<1:13:05, 292.38s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s12 ---
+✅ Finished s12 in 4.91 minutes.
+
+===========================================================
+--- Processing Subject: s13 ---
+===========================================================
+--- Processing Subject: s13 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  3.52it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.21s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:19<00:28, 28.97s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:25<00:00, 21.05s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.79it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:07<00:06,  3.23s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:30<00:32, 32.81s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:34<00:00, 22.65s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  20\%|██        | 1/5 [00:00<00:00,  9.83it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  3.65it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:05,  2.75s/it]
+    WL (10):  80\%|████████  | 4/5 [01:26<00:33, 33.24s/it]
+    WL (10): 100\%|██████████| 5/5 [01:30<00:00, 22.76s/it]
+Total Benchmark Progress:  48\%|█████▊      | 13/27 [1:02:31<1:06:49, 286.41s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s13 ---
+✅ Finished s13 in 4.54 minutes.
+
+===========================================================
+--- Processing Subject: s14 ---
+===========================================================
+--- Processing Subject: s14 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  3.87it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.06s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:24<00:31, 31.04s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:32<00:00, 22.79s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  20\%|██        | 1/5 [00:00<00:00,  7.27it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.76it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:06<00:05,  2.64s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:36<00:37, 37.21s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:40<00:00, 25.46s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  4.59it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:05,  2.72s/it]
+    WL (10):  80\%|████████  | 4/5 [01:32<00:33, 33.60s/it]
+    WL (10): 100\%|██████████| 5/5 [01:36<00:00, 23.50s/it]
+Total Benchmark Progress:  52\%|██████▏     | 14/27 [1:07:24<1:02:26, 288.20s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s14 ---
+✅ Finished s14 in 4.87 minutes.
+
+===========================================================
+--- Processing Subject: s15 ---
+===========================================================
+--- Processing Subject: s15 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  4.06it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.28s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:22<00:29, 30.00s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:27<00:00, 21.50s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:00,  3.64it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:07<00:06,  3.01s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:34<00:34, 34.21s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:36<00:00, 23.14s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  20\%|██        | 1/5 [00:00<00:00,  9.30it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  3.92it/s]
+    WL (10):  60\%|██████    | 3/5 [00:07<00:06,  3.35s/it]
+    WL (10):  80\%|████████  | 4/5 [01:30<00:34, 34.96s/it]
+    WL (10): 100\%|██████████| 5/5 [01:33<00:00, 23.43s/it]
+Total Benchmark Progress:  56\%|███████▊      | 15/27 [1:12:04<57:11, 285.97s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s15 ---
+✅ Finished s15 in 4.68 minutes.
+
+===========================================================
+--- Processing Subject: s16 ---
+===========================================================
+--- Processing Subject: s16 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  4.12it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.35s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:15<00:27, 27.56s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:23<00:00, 20.76s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:00,  3.26it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:06<00:05,  2.68s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:27<00:31, 31.70s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:31<00:00, 22.13s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  20\%|██        | 1/5 [00:00<00:00,  7.74it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  3.62it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:05,  2.71s/it]
+    WL (10):  80\%|████████  | 4/5 [01:21<00:31, 31.48s/it]
+    WL (10): 100\%|██████████| 5/5 [01:25<00:00, 21.49s/it]
+Total Benchmark Progress:  59\%|████████▎     | 16/27 [1:16:27<51:09, 279.06s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s16 ---
+✅ Finished s16 in 4.38 minutes.
+
+===========================================================
+--- Processing Subject: s17 ---
+===========================================================
+--- Processing Subject: s17 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  3.85it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.35s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:19<00:29, 29.09s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:24<00:00, 20.76s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  20\%|██        | 1/5 [00:00<00:00,  7.75it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.60it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:07<00:06,  3.27s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:32<00:35, 35.56s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:38<00:00, 25.04s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  4.41it/s]
+    WL (10):  60\%|██████    | 3/5 [00:07<00:05,  2.94s/it]
+    WL (10):  80\%|████████  | 4/5 [01:26<00:31, 31.61s/it]
+    WL (10): 100\%|██████████| 5/5 [01:31<00:00, 22.34s/it]
+Total Benchmark Progress:  63\%|████████▊     | 17/27 [1:21:06<46:28, 278.86s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s17 ---
+✅ Finished s17 in 4.64 minutes.
+
+===========================================================
+--- Processing Subject: s18 ---
+===========================================================
+--- Processing Subject: s18 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  4.05it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:04<00:03,  1.92s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:22<00:30, 30.20s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:29<00:00, 22.30s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  20\%|██        | 1/5 [00:00<00:00,  8.68it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.90it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:07<00:06,  3.30s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:34<00:36, 36.30s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:37<00:00, 24.50s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  20\%|██        | 1/5 [00:00<00:00,  8.32it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  3.48it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:06,  3.05s/it]
+    WL (10):  80\%|████████  | 4/5 [01:30<00:34, 34.67s/it]
+    WL (10): 100\%|██████████| 5/5 [01:32<00:00, 23.18s/it]
+Total Benchmark Progress:  67\%|█████████▎    | 18/27 [1:25:49<42:02, 280.26s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s18 ---
+✅ Finished s18 in 4.73 minutes.
+
+===========================================================
+--- Processing Subject: s19 ---
+===========================================================
+--- Processing Subject: s19 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  20\%|██        | 1/5 [00:00<00:00,  8.59it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  3.15it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.39s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:26<00:33, 33.42s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:34<00:00, 24.45s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.93it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:07<00:05,  2.84s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:39<00:36, 36.28s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:45<00:00, 25.84s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  4.51it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:05,  2.63s/it]
+    WL (10):  80\%|████████  | 4/5 [01:33<00:34, 34.01s/it]
+    WL (10): 100\%|██████████| 5/5 [01:39<00:00, 24.29s/it]
+Total Benchmark Progress:  70\%|█████████▊    | 19/27 [1:30:52<38:15, 286.98s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s19 ---
+✅ Finished s19 in 5.04 minutes.
+
+===========================================================
+--- Processing Subject: s20 ---
+===========================================================
+--- Processing Subject: s20 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  3.93it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:04<00:03,  1.89s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:15<00:27, 27.74s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:23<00:00, 20.90s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  20\%|██        | 1/5 [00:00<00:00,  9.09it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:00,  3.02it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:06<00:05,  2.75s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:27<00:33, 33.72s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:32<00:00, 23.40s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  4.43it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:05,  2.81s/it]
+    WL (10):  80\%|████████  | 4/5 [01:24<00:30, 30.57s/it]
+    WL (10): 100\%|██████████| 5/5 [01:28<00:00, 21.60s/it]
+Total Benchmark Progress:  74\%|██████████▎   | 20/27 [1:35:20<32:48, 281.28s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s20 ---
+✅ Finished s20 in 4.47 minutes.
+
+===========================================================
+--- Processing Subject: s21 ---
+===========================================================
+--- Processing Subject: s21 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  4.02it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.15s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:17<00:28, 28.42s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:24<00:00, 20.98s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:00,  3.44it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:05<00:04,  2.40s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:32<00:33, 33.90s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:36<00:00, 23.56s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  20\%|██        | 1/5 [00:00<00:00,  9.92it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  3.84it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:05,  2.75s/it]
+    WL (10):  80\%|████████  | 4/5 [01:25<00:33, 33.06s/it]
+    WL (10): 100\%|██████████| 5/5 [01:30<00:00, 22.81s/it]
+Total Benchmark Progress:  78\%|██████████▉   | 21/27 [1:39:55<27:56, 279.37s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s21 ---
+✅ Finished s21 in 4.58 minutes.
+
+===========================================================
+--- Processing Subject: s22 ---
+===========================================================
+--- Processing Subject: s22 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  4.21it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.11s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:22<00:30, 30.22s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:32<00:00, 23.30s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  20\%|██        | 1/5 [00:00<00:00,  9.56it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.84it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:08<00:07,  3.75s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:38<00:37, 37.67s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:45<00:00, 26.83s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  20\%|██        | 1/5 [00:00<00:00,  8.45it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  3.71it/s]
+    WL (10):  60\%|██████    | 3/5 [00:08<00:07,  3.64s/it]
+    WL (10):  80\%|████████  | 4/5 [01:32<00:35, 35.56s/it]
+    WL (10): 100\%|██████████| 5/5 [01:36<00:00, 23.97s/it]
+Total Benchmark Progress:  81\%|███████████▍  | 22/27 [1:44:52<23:43, 284.79s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s22 ---
+✅ Finished s22 in 4.96 minutes.
+
+===========================================================
+--- Processing Subject: s23 ---
+===========================================================
+--- Processing Subject: s23 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  3.86it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:06<00:05,  2.60s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:28<00:32, 32.23s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:35<00:00, 23.66s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:00,  3.21it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:06<00:05,  2.65s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:39<00:36, 36.31s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:42<00:00, 24.93s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  20\%|██        | 1/5 [00:00<00:00,  9.04it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  3.62it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:05,  2.68s/it]
+    WL (10):  80\%|████████  | 4/5 [01:33<00:36, 36.26s/it]
+    WL (10): 100\%|██████████| 5/5 [01:41<00:00, 25.87s/it]
+Total Benchmark Progress:  85\%|███████████▉  | 23/27 [1:49:55<19:20, 290.23s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s23 ---
+✅ Finished s23 in 5.05 minutes.
+
+===========================================================
+--- Processing Subject: s24 ---
+===========================================================
+--- Processing Subject: s24 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  3.82it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:04<00:03,  1.87s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:14<00:27, 27.42s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:22<00:00, 20.45s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  20\%|██        | 1/5 [00:00<00:00,  8.95it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.68it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:07<00:06,  3.22s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:35<00:36, 36.85s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:39<00:00, 24.84s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  4.21it/s]
+    WL (10):  60\%|██████    | 3/5 [00:05<00:04,  2.32s/it]
+    WL (10):  80\%|████████  | 4/5 [01:24<00:30, 30.98s/it]
+    WL (10): 100\%|██████████| 5/5 [01:30<00:00, 22.10s/it]
+Total Benchmark Progress:  89\%|████████████▍ | 24/27 [1:54:30<14:16, 285.53s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s24 ---
+✅ Finished s24 in 4.58 minutes.
+
+===========================================================
+--- Processing Subject: s25 ---
+===========================================================
+--- Processing Subject: s25 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  4.07it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.19s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:21<00:29, 29.73s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:26<00:00, 21.29s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:00,  3.13it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:07<00:05,  2.92s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:38<00:35, 35.91s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:41<00:00, 24.40s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  4.68it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:04,  2.45s/it]
+    WL (10):  80\%|████████  | 4/5 [01:30<00:33, 33.06s/it]
+    WL (10): 100\%|██████████| 5/5 [01:33<00:00, 22.73s/it]
+Total Benchmark Progress:  93\%|████████████▉ | 25/27 [1:59:15<09:30, 285.30s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s25 ---
+✅ Finished s25 in 4.75 minutes.
+
+===========================================================
+--- Processing Subject: s26 ---
+===========================================================
+--- Processing Subject: s26 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  3.81it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:04<00:03,  1.84s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:13<00:26, 26.95s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:17<00:00, 18.99s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  20\%|██        | 1/5 [00:00<00:00,  6.30it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.54it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:06<00:05,  2.94s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:27<00:33, 33.82s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:33<00:00, 23.71s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  4.53it/s]
+    WL (10):  60\%|██████    | 3/5 [00:06<00:05,  2.56s/it]
+    WL (10):  80\%|████████  | 4/5 [01:22<00:30, 30.04s/it]
+    WL (10): 100\%|██████████| 5/5 [01:25<00:00, 20.78s/it]
+Total Benchmark Progress:  96\%|█████████████▍| 26/27 [2:03:34<04:37, 277.69s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s26 ---
+✅ Finished s26 in 4.33 minutes.
+
+===========================================================
+--- Processing Subject: s27 ---
+===========================================================
+--- Processing Subject: s27 ---
+  3. Classifiers Defined. Starting benchmark loop{\ldots}
+
+  --- Testing Feature: MAV (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    MAV (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    MAV (10):  40\%|████      | 2/5 [00:00<00:00,  3.72it/s]
+    MAV (10):  60\%|██████    | 3/5 [00:05<00:04,  2.21s/it]
+    MAV (10):  80\%|████████  | 4/5 [01:33<00:34, 34.11s/it]
+    MAV (10): 100\%|██████████| 5/5 [01:37<00:00, 23.72s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: VAR (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    VAR (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    VAR (10):  40\%|████      | 2/5 [00:00<00:01,  2.96it/s]
+    VAR (10):  60\%|██████    | 3/5 [00:08<00:07,  3.55s/it]
+    VAR (10):  80\%|████████  | 4/5 [01:46<00:38, 38.86s/it]
+    VAR (10): 100\%|██████████| 5/5 [01:48<00:00, 25.98s/it]
+                                                           
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+  --- Testing Feature: WL (10) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+    WL (10):   0\%|          | 0/5 [00:00<?, ?it/s]
+    WL (10):  40\%|████      | 2/5 [00:00<00:00,  4.06it/s]
+    WL (10):  60\%|██████    | 3/5 [00:08<00:06,  3.44s/it]
+    WL (10):  80\%|████████  | 4/5 [01:41<00:36, 36.86s/it]
+    WL (10): 100\%|██████████| 5/5 [01:47<00:00, 26.21s/it]
+Total Benchmark Progress: 100\%|██████████████| 27/27 [2:08:51<00:00, 286.35s/it]
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+  --- Finished Benchmark for s27 ---
+✅ Finished s27 in 5.27 minutes.
+
+
+--- 🏆🏆🏆 FULL BENCHMARK COMPLETE 🏆🏆🏆 ---
+Total Execution Time: 2.15 hours.
+✅ All results saved to: lean\_cpu\_benchmark\_results\_27\_subjects.csv
+
+
+--- 📊 Final Accuracy Summary (Averaged Across All 27 Subjects) ---
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}, frame=single, framerule=2mm, rulecolor=\color{outerrorbackground}]
+\textcolor{ansi-red}{---------------------------------------------------------------------------}
+\textcolor{ansi-red}{ModuleNotFoundError}                       Traceback (most recent call last)
+File \textcolor{ansi-green}{\textasciitilde{}/.local/lib/python3.10/site-packages/pandas/compat/\_optional.py:135}, in \textcolor{ansi-cyan}{import\_optional\_dependency}\textcolor{ansi-blue}{(name, extra, errors, min\_version)}
+\textcolor{ansi-green-intense}{\textbf{    134}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{try}}:
+\textcolor{ansi-green}{--> 135}     module \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=} \setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{importlib\strut}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{.\strut}}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{import\_module\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{(\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{name\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{)\strut}
+\textcolor{ansi-green-intense}{\textbf{    136}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{except}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{215,95,95}}{\textbf{ImportError}}:
+
+File \textcolor{ansi-green}{/usr/lib/python3.10/importlib/\_\_init\_\_.py:126}, in \textcolor{ansi-cyan}{import\_module}\textcolor{ansi-blue}{(name, package)}
+\textcolor{ansi-green-intense}{\textbf{    125}}         level \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{+}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{1}
+\textcolor{ansi-green}{--> 126} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{return}} \setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{\_bootstrap\strut}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{.\strut}}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{\_gcd\_import\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{(\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{name\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{[\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{level\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{:\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{]\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{,\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{ \strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{package\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{,\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{ \strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{level\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{)\strut}
+
+File \textcolor{ansi-green}{<frozen importlib.\_bootstrap>:1050}, in \textcolor{ansi-cyan}{\_gcd\_import}\textcolor{ansi-blue}{(name, package, level)}
+
+File \textcolor{ansi-green}{<frozen importlib.\_bootstrap>:1027}, in \textcolor{ansi-cyan}{\_find\_and\_load}\textcolor{ansi-blue}{(name, import\_)}
+
+File \textcolor{ansi-green}{<frozen importlib.\_bootstrap>:1004}, in \textcolor{ansi-cyan}{\_find\_and\_load\_unlocked}\textcolor{ansi-blue}{(name, import\_)}
+
+\textcolor{ansi-red}{ModuleNotFoundError}: No module named 'tabulate'
+
+During handling of the above exception, another exception occurred:
+
+\textcolor{ansi-red}{ImportError}                               Traceback (most recent call last)
+Cell \textcolor{ansi-green}{In[1], line 224}
+\textcolor{ansi-green-intense}{\textbf{    221}} summary\_table[\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{'}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{Overall Mean}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{'}] \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=} summary\_table\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{.}mean(axis\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{1})
+\textcolor{ansi-green-intense}{\textbf{    222}} summary\_table \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=} summary\_table\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{.}sort\_values(by\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{'}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{Overall Mean}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{'}, ascending\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{False}})
+\textcolor{ansi-green}{--> 224} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{print}(\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{summary\_table\strut}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{.\strut}}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{to\_markdown\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{(\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{floatfmt\strut}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{=\strut}}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{"\strut}}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{.2f\strut}}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{"\strut}}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{)\strut})
+
+File \textcolor{ansi-green}{\textasciitilde{}/.local/lib/python3.10/site-packages/pandas/util/\_decorators.py:333}, in \textcolor{ansi-cyan}{deprecate\_nonkeyword\_arguments.<locals>.decorate.<locals>.wrapper}\textcolor{ansi-blue}{(*args, **kwargs)}
+\textcolor{ansi-green-intense}{\textbf{    327}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{if}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{len}(args) \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{>} num\_allow\_args:
+\textcolor{ansi-green-intense}{\textbf{    328}}     warnings\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{.}warn(
+\textcolor{ansi-green-intense}{\textbf{    329}}         msg\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{.}format(arguments\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=}\_format\_argument\_list(allow\_args)),
+\textcolor{ansi-green-intense}{\textbf{    330}}         \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{215,95,95}}{\textbf{FutureWarning}},
+\textcolor{ansi-green-intense}{\textbf{    331}}         stacklevel\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=}find\_stack\_level(),
+\textcolor{ansi-green-intense}{\textbf{    332}}     )
+\textcolor{ansi-green}{--> 333} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{return}} \setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{func\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{(\strut}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{*\strut}}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{args\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{,\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{ \strut}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{*\strut}}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{*\strut}}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{kwargs\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{)\strut}
+
+File \textcolor{ansi-green}{\textasciitilde{}/.local/lib/python3.10/site-packages/pandas/core/frame.py:2994}, in \textcolor{ansi-cyan}{DataFrame.to\_markdown}\textcolor{ansi-blue}{(self, buf, mode, index, storage\_options, **kwargs)}
+\textcolor{ansi-green-intense}{\textbf{   2992}} kwargs\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{.}setdefault(\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{tablefmt}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"}, \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{pipe}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"})
+\textcolor{ansi-green-intense}{\textbf{   2993}} kwargs\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{.}setdefault(\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{showindex}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"}, index)
+\textcolor{ansi-green}{-> 2994} tabulate \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=} \setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{import\_optional\_dependency\strut}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{(\strut}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{"\strut}}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{tabulate\strut}}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{"\strut}}\setlength{\fboxsep}{0pt}\colorbox{ansi-yellow}{)\strut}
+\textcolor{ansi-green-intense}{\textbf{   2995}} result \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{=} tabulate\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{.}tabulate(\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{self}, \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{*}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{*}kwargs)
+\textcolor{ansi-green-intense}{\textbf{   2996}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{if}} buf \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,255}}{\textbf{is}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{None}}:
+
+File \textcolor{ansi-green}{\textasciitilde{}/.local/lib/python3.10/site-packages/pandas/compat/\_optional.py:138}, in \textcolor{ansi-cyan}{import\_optional\_dependency}\textcolor{ansi-blue}{(name, extra, errors, min\_version)}
+\textcolor{ansi-green-intense}{\textbf{    136}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{except}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{215,95,95}}{\textbf{ImportError}}:
+\textcolor{ansi-green-intense}{\textbf{    137}}     \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{if}} errors \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{98,98,98}}{==} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{raise}\def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{175,0,0}}{"}:
+\textcolor{ansi-green}{--> 138}         \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{raise}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{215,95,95}}{\textbf{ImportError}}(msg)
+\textcolor{ansi-green-intense}{\textbf{    139}}     \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{return}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{0,135,0}}{\textbf{None}}
+\textcolor{ansi-green-intense}{\textbf{    141}} \def\tcRGB{\textcolor[RGB]}\expandafter\tcRGB\expandafter{\detokenize{95,135,135}}{\# Handle submodules: if we have submodule, grab parent module from sys.modules}
+
+\textcolor{ansi-red}{ImportError}: Missing optional dependency 'tabulate'.  Use pip or conda to install tabulate.
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{2}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{} 4. Create Final DataFrame \PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{k}{if} \PY{o+ow}{not} \PY{n}{all\PYZus{}results}\PY{p}{:}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{No results were generated. Exiting.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{k}{else}\PY{p}{:}
+    \PY{n}{final\PYZus{}results\PYZus{}df} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{concat}\PY{p}{(}\PY{n}{all\PYZus{}results}\PY{p}{,} \PY{n}{ignore\PYZus{}index}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
+    
+    \PY{n}{results\PYZus{}file\PYZus{}path} \PY{o}{=} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{lean\PYZus{}cpu\PYZus{}benchmark\PYZus{}results\PYZus{}27\PYZus{}subjects.csv}\PY{l+s+s2}{\PYZdq{}}
+    \PY{n}{final\PYZus{}results\PYZus{}df}\PY{o}{.}\PY{n}{to\PYZus{}csv}\PY{p}{(}\PY{n}{results\PYZus{}file\PYZus{}path}\PY{p}{,} \PY{n}{index}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{✅ All results saved to: }\PY{l+s+si}{\PYZob{}}\PY{n}{results\PYZus{}file\PYZus{}path}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZhy{}\PYZhy{}\PYZhy{} 📊 Final Accuracy Summary (Averaged Across All 27 Subjects) \PYZhy{}\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    
+    \PY{n}{summary\PYZus{}table} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{pivot\PYZus{}table}\PY{p}{(}\PY{n}{final\PYZus{}results\PYZus{}df}\PY{p}{,}
+                                   \PY{n}{values}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Accuracy (}\PY{l+s+s1}{\PYZpc{}}\PY{l+s+s1}{)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} 
+                                   \PY{n}{index}\PY{o}{=}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Feature}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+                                   \PY{n}{columns}\PY{o}{=}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Classifier}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+                                   \PY{n}{aggfunc}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{mean}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+    
+    \PY{n}{summary\PYZus{}table}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Overall Mean}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]} \PY{o}{=} \PY{n}{summary\PYZus{}table}\PY{o}{.}\PY{n}{mean}\PY{p}{(}\PY{n}{axis}\PY{o}{=}\PY{l+m+mi}{1}\PY{p}{)}
+    \PY{n}{summary\PYZus{}table} \PY{o}{=} \PY{n}{summary\PYZus{}table}\PY{o}{.}\PY{n}{sort\PYZus{}values}\PY{p}{(}\PY{n}{by}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Overall Mean}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ascending}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}
+    
+    \PY{n+nb}{print}\PY{p}{(}\PY{n}{summary\PYZus{}table}\PY{o}{.}\PY{n}{to\PYZus{}markdown}\PY{p}{(}\PY{n}{floatfmt}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{.2f}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+✅ All results saved to: lean\_cpu\_benchmark\_results\_27\_subjects.csv
+
+
+--- 📊 Final Accuracy Summary (Averaged Across All 27 Subjects) ---
+| Feature   |   LDA |   Linear SVM |   MLP (sklearn) |   RBF SVM (CPU) |   k-NN
+(CPU) |   Overall Mean |
+|:----------|------:|-------------:|----------------:|----------------:|--------
+-----:|---------------:|
+| MAV (10)  | 41.09 |        45.74 |           63.75 |           59.50 |
+62.86 |          54.59 |
+| WL (10)   | 36.62 |        39.54 |           52.08 |           49.75 |
+48.61 |          45.32 |
+| VAR (10)  | 31.76 |        35.34 |           42.28 |           37.21 |
+39.17 |          37.15 |
+    \end{Verbatim}
+
+
+    % Add a bibliography block to the postdoc
+    
+    
+    
+\end{document}
