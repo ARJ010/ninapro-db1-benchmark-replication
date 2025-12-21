@@ -3,7 +3,7 @@
 ## 📌 Project Overview
 This project performs a complete scientific replication and computational analysis of the foundational 2015 benchmark by **Atzori et al.** for myoelectric hand movement classification. 
 
-The benchmark evaluates **52 hand gestures** from **27 subjects** (NINAPRO DB1) using a matrix of **7 feature sets** and **5 classifiers**.
+The benchmark evaluates **52 hand gestures** from **27 subjects** (NINAPRO DB1) using a matrix of **7 feature sets** and **5 classifiers**. 
 
 ## 🚧 The Challenge
 Standard in-memory implementations of high-dimensional features (like STFT and mDWT) require significant RAM. During replication, the full feature matrix exceeded the **8.2 GiB RAM** limit of standard hardware, causing immediate Out-Of-Memory (OOM) crashes.
